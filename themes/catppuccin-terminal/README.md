@@ -153,6 +153,7 @@ I checked this against Mochy's parsers (`modules/skin/*Parser.kt`, `modules/Modu
 
 ## Credits
 
+- Inspired by `@ohhiadi`, `@serpentgg` and `@mxnuplz` on Discord.
 - Palette: [Catppuccin](https://github.com/catppuccin/catppuccin) (MIT).
 - Font: [Maple Mono](https://github.com/subframe7536/maple-font) NF CN, © The Maple Mono Project Authors, SIL Open Font License 1.1 (`module/fonts/OFL-MapleMono.txt`).
 - The now playing screen is the Terminal Vintage / Terminal Velocity player by Adi, with Catppuccin colours, accent setting and footer swapped in. Its manifest has no licence, so ask Adi before publishing this module.

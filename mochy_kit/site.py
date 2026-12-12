@@ -174,7 +174,15 @@ def theme_body(theme: dict) -> str:
 <p>{esc(theme["summary"])}</p>
 <p class="small">v{esc(theme["version"])}</p>
 <p class="links"><a href="docs/">[ settings ]</a><a href="../../downloads/">[ downloads ]</a></p>
-{gallery}"""
+{gallery}
+{credits_section(theme.get("credits", []))}"""
+
+
+def credits_section(credits: list[str]) -> str:
+    if not credits:
+        return ""
+    items = "".join(f"<li>{esc(credit)}</li>" for credit in credits)
+    return f"<h2>inspired by</h2><ul>{items}</ul>"
 
 
 def theme_docs_body(theme: dict) -> str:

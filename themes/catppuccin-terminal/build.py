@@ -43,6 +43,8 @@ VERSION = "1.0.0"
 THEME_ID = "catppuccin-terminal"
 THEME_NAME = "Catppuccin Terminal"
 THEME_SUMMARY = "Mochy as a Catppuccin terminal. 4 flavours, 14 accents."
+# Discord handles of the people who inspired the theme, shown on its overview page.
+INSPIRATION_CREDITS = ["@ohhiadi", "@serpentgg", "@mxnuplz"]
 MODULE_DIR = ROOT / "module"
 ART_DIR = ROOT / "art"
 DIST_DIR = ROOT / "dist"
@@ -293,7 +295,13 @@ def write_settings_reference(palette: dict[str, str], new_releases: list[dict]) 
     """Publish the settings, and the releases when this is one, to `site-data/`."""
     values = {**palette, **shader_rgb_tokens(palette), "flavourId": REFERENCE_FLAVOUR, "version": VERSION}
     manifest = json.loads(fill_tokens(MANIFEST_TEMPLATE.read_text(encoding="utf-8"), values, MANIFEST_TEMPLATE))
-    theme = {"id": THEME_ID, "name": THEME_NAME, "summary": THEME_SUMMARY, "version": VERSION}
+    theme = {
+        "id": THEME_ID,
+        "name": THEME_NAME,
+        "summary": THEME_SUMMARY,
+        "version": VERSION,
+        "credits": INSPIRATION_CREDITS,
+    }
     return publish_theme_reference(theme, settings_reference(manifest, OPTIONS_PAGE_ID), new_releases)
 
 

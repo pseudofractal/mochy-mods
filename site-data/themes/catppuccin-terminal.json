@@ -3,6 +3,11 @@
   "name": "Catppuccin Terminal",
   "summary": "Mochy as a Catppuccin terminal. 4 flavours, 14 accents.",
   "version": "1.0.0",
+  "credits": [
+    "@ohhiadi",
+    "@serpentgg",
+    "@mxnuplz"
+  ],
   "releases": [
     {
       "tag": "catppuccin-terminal-latte-v1.0.0",
