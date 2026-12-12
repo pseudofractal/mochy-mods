@@ -109,7 +109,7 @@ Send the zip to the phone (for example with NectarLink) and add it from a file. 
 
 ## Install
 
-Copy a zip to the phone, then in Mochy go to **Settings → Modules → Add a module → Add from a file** and turn the module on. Adding a zip with the same id again updates the module in place. From a GitHub link, Mochy installs only the **first** zip with `mochyymodule` in its name in the newest release (`GitHubReleases.kt`). The four flavour zips are all attached to one release, `v<version>`, of [mochy-mods](https://github.com/pseudofractal/mochy-mods/releases). The downloads page lists each file with its checksum. Mochy's GitHub install takes only the first zip of a release, so a link installs one flavour; add the others from file.
+Copy a zip to the phone, then in Mochy go to **Settings → Modules → Add a module → Add from a file** and turn the module on. Adding a zip with the same id again updates the module in place. From a GitHub link, Mochy installs only the **first** zip with `mochyymodule` in its name in the newest release (`GitHubReleases.kt`). Each flavour is its own release of [mochy-mods](https://github.com/pseudofractal/mochy-mods/releases), tagged `catppuccin-terminal-<flavour>-v<version>` with just its zip. Its release link installs that flavour in Mochy, since Mochy takes the first zip of the release it names. The downloads page lists every flavour with its checksum and copy-link button.
 
 ## Settings
 

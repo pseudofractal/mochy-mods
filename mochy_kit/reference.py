@@ -81,15 +81,15 @@ def load_theme_data(theme_id: str) -> dict:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
-def publish_theme_reference(theme: dict, groups: list[dict], release: dict | None) -> Path:
-    """Write the theme's settings and, when given, add [release] to its history.
+def publish_theme_reference(theme: dict, groups: list[dict], new_releases: list[dict]) -> Path:
+    """Write the theme's settings and add [new_releases] to its history.
 
-    [theme] needs "id", "name", "summary" and "version". A [release] is
-    `{"version", "date", "files"}`; it replaces any earlier release with the same version and goes
-    first, so the history is newest first. Without one, the earlier releases are kept as they were."""
-    releases = load_theme_data(theme["id"]).get("releases", [])
-    if release is not None:
-        releases = [release, *(old for old in releases if old["version"] != release["version"])]
+    [theme] needs "id", "name", "summary" and "version". A release is `{"tag", "version", "date",
+    "files"}`. Each new release replaces any earlier release with the same tag, and the new ones go
+    first, so the history is newest first. With none, the earlier releases are kept as they were."""
+    earlier_releases = load_theme_data(theme["id"]).get("releases", [])
+    new_tags = {release["tag"] for release in new_releases}
+    kept_releases = [old for old in earlier_releases if old["tag"] not in new_tags]
     path = SITE_DATA_DIR / f"{theme['id']}.json"
-    write_json(path, {**theme, "releases": releases, "groups": groups})
+    write_json(path, {**theme, "releases": [*new_releases, *kept_releases], "groups": groups})
     return path

@@ -289,12 +289,12 @@ def build_flavour(flavour_id: str, palette: dict[str, str], version: str) -> Pat
     return zip_path
 
 
-def write_settings_reference(palette: dict[str, str], release: dict | None) -> Path:
-    """Publish the settings, and the release when this is one, to `site-data/`."""
+def write_settings_reference(palette: dict[str, str], new_releases: list[dict]) -> Path:
+    """Publish the settings, and the releases when this is one, to `site-data/`."""
     values = {**palette, **shader_rgb_tokens(palette), "flavourId": REFERENCE_FLAVOUR, "version": VERSION}
     manifest = json.loads(fill_tokens(MANIFEST_TEMPLATE.read_text(encoding="utf-8"), values, MANIFEST_TEMPLATE))
     theme = {"id": THEME_ID, "name": THEME_NAME, "summary": THEME_SUMMARY, "version": VERSION}
-    return publish_theme_reference(theme, settings_reference(manifest, OPTIONS_PAGE_ID), release)
+    return publish_theme_reference(theme, settings_reference(manifest, OPTIONS_PAGE_ID), new_releases)
 
 
 def release_file(flavour_id: str, zip_path: Path) -> dict:
@@ -305,6 +305,18 @@ def release_file(flavour_id: str, zip_path: Path) -> dict:
         "file": zip_path.name,
         "bytes": len(data),
         "sha256": hashlib.sha256(data).hexdigest(),
+    }
+
+
+def release_record(file: dict, release_date: str) -> dict:
+    """One GitHub release per flavour, holding only its zip. Mochy's release link takes the first zip
+    of the release it names, so a tag per flavour makes the link install that flavour."""
+    flavour_id = file["flavour"]
+    return {
+        "tag": f"{THEME_ID}-{flavour_id}-v{VERSION}",
+        "version": VERSION,
+        "date": release_date,
+        "files": [file],
     }
 
 
@@ -344,8 +356,11 @@ def main() -> int:
         zip_path = build_flavour(flavour_id, palettes[flavour_id], version)
         files.append(release_file(flavour_id, zip_path))
         print(f"built {zip_path.relative_to(ROOT)} ({zip_path.stat().st_size / 1e6:.1f} MB)")
-    release = {"version": VERSION, "date": date.today().isoformat(), "files": files} if arguments.release else None
-    reference_path = write_settings_reference(palettes[REFERENCE_FLAVOUR], release)
+    releases = []
+    if arguments.release:
+        today = date.today().isoformat()
+        releases = [release_record(file, today) for file in files]
+    reference_path = write_settings_reference(palettes[REFERENCE_FLAVOUR], releases)
     print(f"wrote {reference_path.relative_to(REPO_ROOT)}")
     print(f"wrote {build_site()} site pages")
     return 0

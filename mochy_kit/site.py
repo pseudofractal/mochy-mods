@@ -21,7 +21,6 @@ DOCS_DIR = REPO_ROOT / "docs"
 THEME_SOURCE_DIR = REPO_ROOT / "themes"
 ASSETS_SOURCE_DIR = Path(__file__).resolve().parent / "site_assets"
 PROJECT_FILE = REPO_ROOT / "pyproject.toml"
-RELEASE_TAG_PREFIX = "v"
 IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg", ".webp", ".gif")
 BYTES_PER_MB = 1_000_000
 
@@ -118,10 +117,10 @@ def download_rows(files: list[dict], release_url: str | None) -> str:
 
 
 def release_section(release: dict, repo: str | None) -> str:
-    tag = f"{RELEASE_TAG_PREFIX}{release['version']}"
+    tag = release["tag"]
     date_label = f'<span class="small">{esc(release["date"])}</span>'
     if repo is None:
-        return f"<article><header><h3>{tag}</h3>{date_label}</header>{download_rows(release['files'], None)}</article>"
+        return f"<article><header><h3>{esc(tag)}</h3>{date_label}</header>{download_rows(release['files'], None)}</article>"
     tag_url = f"{repo}/releases/tag/{tag}"
     release_url = f"{repo}/releases/download/{tag}"
     copy_button = f'<button class="copy" type="button" data-copy="{esc(tag_url)}">[ copy link ]</button>'

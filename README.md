@@ -7,7 +7,7 @@ Mods for [Mochy Music](https://github.com/realidkroo/Mochy-Music), built as Moch
 
 ## Install
 
-Download a zip from the [latest release](https://github.com/pseudofractal/mochy-mods/releases/latest), then in Mochy go to **Settings → Modules → Add a module → Add from a file**.
+Open the [downloads page](https://pseudofractal.github.io/mochy-mods/downloads/) and copy the link for your flavour, then paste it in Mochy under **Settings → Modules → Add a module**. Or download the zip from the same page and use **Add from a file**.
 
 ## Develop
 

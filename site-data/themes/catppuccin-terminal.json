@@ -5,32 +5,54 @@
   "version": "1.0.0",
   "releases": [
     {
+      "tag": "catppuccin-terminal-latte-v1.0.0",
       "version": "1.0.0",
       "date": "2026-12-12",
       "files": [
         {
           "flavour": "latte",
           "file": "catppuccin-terminal-latte-1.0.0.mochyymodule.zip",
-          "bytes": 19338922,
-          "sha256": "26b6f1fef949b8f8c54c2e334e1c329e3ee6a1df7f9605ed6d4bba6f27342d81"
-        },
+          "bytes": 19338926,
+          "sha256": "2e440855823216b607e4b6ff1c3e316a3e2b264b771812d86fa9ae3f5875fe65"
+        }
+      ]
+    },
+    {
+      "tag": "catppuccin-terminal-frappe-v1.0.0",
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "files": [
         {
           "flavour": "frappe",
           "file": "catppuccin-terminal-frappe-1.0.0.mochyymodule.zip",
-          "bytes": 19340502,
-          "sha256": "93d45dec5743ad8ff11dce92b56d8eb52f9945361ae8b981cc4d9592c7c46b94"
-        },
+          "bytes": 19340505,
+          "sha256": "9e37d6994a16d1546588cda236bcb0b74dd61bc09da5fb233f4624141d817afc"
+        }
+      ]
+    },
+    {
+      "tag": "catppuccin-terminal-macchiato-v1.0.0",
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "files": [
         {
           "flavour": "macchiato",
           "file": "catppuccin-terminal-macchiato-1.0.0.mochyymodule.zip",
-          "bytes": 19340327,
-          "sha256": "5e37590dbea5d729c3255df30e3fbd597d14d2064389c9de45202a3f7d3273ed"
-        },
+          "bytes": 19340337,
+          "sha256": "08a12ebe72ba7d92137ce7f61703434687abd3bdd985de6e413207718f7ebc41"
+        }
+      ]
+    },
+    {
+      "tag": "catppuccin-terminal-mocha-v1.0.0",
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "files": [
         {
           "flavour": "mocha",
           "file": "catppuccin-terminal-mocha-1.0.0.mochyymodule.zip",
-          "bytes": 19339775,
-          "sha256": "b0e9494efee7820a7a0947c92f9e6fbd7b9cc1708c0724d6d404d6a1554ccfcc"
+          "bytes": 19339776,
+          "sha256": "98393e74c916b57654a2fae7bf76b6a789fbf6bfcfaed1a2800c021fb622e305"
         }
       ]
     }
