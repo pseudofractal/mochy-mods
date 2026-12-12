@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="{{base}}"/>
+  <rect x="0" y="0" width="512" height="72" fill="{{mantle}}"/>
+  <circle cx="52" cy="36" r="13" fill="{{red}}"/>
+  <circle cx="94" cy="36" r="13" fill="{{yellow}}"/>
+  <circle cx="136" cy="36" r="13" fill="{{green}}"/>
+  <text x="64" y="318" font-family="Maple Mono NF CN" font-weight="bold" font-size="210" fill="{{mauve}}">❯</text>
+  <rect x="236" y="280" width="150" height="38" fill="{{text}}"/>
+  <rect x="0" y="476" width="73" height="36" fill="{{rosewater}}"/>
+  <rect x="73" y="476" width="73" height="36" fill="{{pink}}"/>
+  <rect x="146" y="476" width="73" height="36" fill="{{mauve}}"/>
+  <rect x="219" y="476" width="74" height="36" fill="{{red}}"/>
+  <rect x="293" y="476" width="73" height="36" fill="{{peach}}"/>
+  <rect x="366" y="476" width="73" height="36" fill="{{green}}"/>
+  <rect x="439" y="476" width="73" height="36" fill="{{blue}}"/>
+</svg>

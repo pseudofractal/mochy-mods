@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+  <rect width="1200" height="600" fill="{{base}}"/>
+  <g>
+    <rect x="0" y="0" width="86" height="14" fill="{{rosewater}}"/>
+    <rect x="86" y="0" width="86" height="14" fill="{{flamingo}}"/>
+    <rect x="172" y="0" width="86" height="14" fill="{{pink}}"/>
+    <rect x="258" y="0" width="86" height="14" fill="{{mauve}}"/>
+    <rect x="344" y="0" width="86" height="14" fill="{{red}}"/>
+    <rect x="430" y="0" width="86" height="14" fill="{{maroon}}"/>
+    <rect x="516" y="0" width="86" height="14" fill="{{peach}}"/>
+    <rect x="602" y="0" width="86" height="14" fill="{{yellow}}"/>
+    <rect x="688" y="0" width="86" height="14" fill="{{green}}"/>
+    <rect x="774" y="0" width="86" height="14" fill="{{teal}}"/>
+    <rect x="860" y="0" width="86" height="14" fill="{{sky}}"/>
+    <rect x="946" y="0" width="86" height="14" fill="{{sapphire}}"/>
+    <rect x="1032" y="0" width="86" height="14" fill="{{blue}}"/>
+    <rect x="1118" y="0" width="82" height="14" fill="{{lavender}}"/>
+  </g>
+  <g font-family="Maple Mono NF CN">
+    <text x="80" y="140" font-size="30" fill="{{overlay1}}">~/mochy</text>
+    <text x="80" y="230" font-size="64" font-weight="bold" fill="{{mauve}}">❯ <tspan fill="{{text}}">catppuccin</tspan></text>
+    <text x="80" y="310" font-size="64" font-weight="bold" fill="{{text}}">terminal<tspan fill="{{mauve}}">█</tspan></text>
+    <text x="80" y="370" font-size="28" fill="{{subtext0}}">flavour: <tspan fill="{{peach}}">{{flavourId}}</tspan></text>
+  </g>
+</svg>

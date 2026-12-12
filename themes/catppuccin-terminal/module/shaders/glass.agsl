@@ -1,0 +1,30 @@
+// Flat terminal chrome for Mochy's mini player pill and wide bar (and the nav bar under its own fill).
+// It ignores the blurred backdrop: a solid mantle panel with a 1 dp surface1 rim, and on the mini
+// player a 2 dp accent underline like a tmux status line. {{...}} tokens are filled per flavour by build.py.
+uniform float2 size;
+uniform float margin;
+uniform float density;
+uniform float kind;
+layout(color) uniform half4 accent;
+
+const float3 Fill = float3({{mantleRgb}});
+const float3 Rim = float3({{surface1Rgb}});
+const float MiniPlayerKind = 1.0;
+const float RimDp = 1.0;
+const float UnderlineDp = 2.0;
+
+half4 main(float2 p) {
+    float2 inside = min(p - margin, size - margin - p);
+    float distanceToEdge = min(inside.x, inside.y);
+    if (distanceToEdge < 0.0) {
+        return half4(0.0);
+    }
+
+    float3 colour = distanceToEdge < RimDp * density ? Rim : Fill;
+    bool isMiniPlayer = abs(kind - MiniPlayerKind) < 0.5;
+    float distanceToBottom = size.y - margin - p.y;
+    if (isMiniPlayer && distanceToBottom < UnderlineDp * density) {
+        colour = float3(accent.rgb);
+    }
+    return half4(half3(colour), 1.0);
+}

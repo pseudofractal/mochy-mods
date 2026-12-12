@@ -1,0 +1,5720 @@
+{
+  "id": "catppuccin-terminal-{{flavourId}}",
+  "name": "Catppuccin Terminal ({{flavourName}})",
+  "version": "{{version}}",
+  "description": "The whole of Mochy as a Catppuccin {{flavourName}} terminal: themed screens, nav bar, mini player, sheets, menus, floating lyrics and a TUI now playing screen.",
+  "author": "PseudoFractal",
+  "category": "looks",
+  "subcategory": "theme",
+  "flairs": [
+    "catppuccin",
+    "terminal",
+    "{{flavourId}}"
+  ],
+  "icon": "images/icon.png",
+  "banner": "images/banner.png",
+  "font": {
+    "regular": "fonts/MapleMono-NF-CN-Regular.ttf",
+    "bold": "fonts/MapleMono-NF-CN-Bold.ttf",
+    "scope": "app"
+  },
+  "look": {
+    "accentColor": "{{mauve}}",
+    "dynamicTheme": "false",
+    "pureBlack": "false",
+    "blur": "false",
+    "elementBlur": "false",
+    "enableProgressiveBlur": "false",
+    "thumbnailCornerRadius": "0",
+    "lyricsMotionStyle": "PLAIN",
+    "playlistStyle": "MINIMAL"
+  },
+  "theme": {
+    "corners": "square",
+    "outline": 1,
+    "colors": {
+      "background": "{{base}}",
+      "surface": "{{mantle}}",
+      "ink": "{{text}}",
+      "muted": "{{subtext0}}",
+      "accent": "$accentColour|{{mauve}}",
+      "line": "{{surface1}}",
+      "press": "{{surface2}}"
+    },
+    "press": {
+      "style": "flicker",
+      "when": "flickerTaps"
+    },
+    "motion": {
+      "style": "flicker",
+      "fps": 15,
+      "when": "steppedMotion"
+    },
+    "blur": false,
+    "coverTint": false,
+    "lyrics": {
+      "style": "terminal",
+      "header": "~/lyrics.lrc",
+      "prompt": "❯ ",
+      "timestamps": true,
+      "cursor": true,
+      "transport": true,
+      "when": "terminalLyrics"
+    },
+    "queue": {
+      "style": "tree",
+      "header": "~/queue",
+      "collapsible": true,
+      "reorder": true,
+      "remove": true,
+      "when": "treeQueue"
+    },
+    "detailLayout": {
+      "style": "terminal",
+      "when": "terminalDetail"
+    },
+    "dropdown": {
+      "style": "outlined",
+      "chevron": "[+]",
+      "chevronOpen": "[-]"
+    },
+    "startup": {
+      "when": "bootScreen",
+      "power": 0,
+      "type": 14,
+      "hold": 450,
+      "cursor": true,
+      "lines": [
+        "$ mochy",
+        "",
+        "ready."
+      ]
+    }
+  },
+  "bar": {
+    "tabs": [
+      {
+        "tab": "home",
+        "label": "home",
+        "icon": "images/tab-home.png"
+      },
+      {
+        "tab": "search",
+        "label": "find",
+        "icon": "images/tab-search.png"
+      },
+      {
+        "tab": "library",
+        "label": "lib",
+        "icon": "images/tab-library.png"
+      },
+      {
+        "tab": "settings",
+        "label": "cfg",
+        "icon": "images/tab-settings.png"
+      }
+    ],
+    "height": 56,
+    "side": 12,
+    "corner": 0,
+    "glass": true,
+    "fill": "{{mantle}}",
+    "labels": "always",
+    "iconSize": 18,
+    "color": "$barIcons|{{overlay1}}",
+    "active": "$barActive|$accentColour|{{mauve}}",
+    "indicator": {
+      "type": "line",
+      "color": "$barActive|$accentColour|{{mauve}}",
+      "corner": 0
+    },
+    "outline": true,
+    "shadow": false,
+    "keyframes": {
+      "flick": {
+        "0%": {
+          "opacity": 1
+        },
+        "25%": {
+          "opacity": 0.2
+        },
+        "50%": {
+          "opacity": 1
+        },
+        "75%": {
+          "opacity": 0.4
+        },
+        "100%": {
+          "opacity": 1
+        }
+      }
+    },
+    "press": {
+      "keyframes": "flick",
+      "duration": 220,
+      "easing": "steps(1)"
+    }
+  },
+  "mini": {
+    "background": {
+      "type": "color",
+      "color": "{{mantle}}"
+    },
+    "padding": 6,
+    "align": "start",
+    "blocks": [
+      {
+        "type": "column",
+        "gap": 0,
+        "blocks": [
+          {
+            "type": "title",
+            "size": 12,
+            "weight": "bold",
+            "color": "$miniTitleColour|{{text}}",
+            "align": "start",
+            "lines": 1,
+            "upper": true
+          },
+          {
+            "type": "row",
+            "gap": 4,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "{artist}",
+                "size": 10,
+                "weight": "medium",
+                "color": "$miniMetaColour|{{overlay1}}",
+                "align": "start",
+                "lines": 1,
+                "upper": true
+              },
+              {
+                "type": "text",
+                "text": "{elapsed}/{length}",
+                "size": 10,
+                "weight": "medium",
+                "color": "$miniMetaColour|{{overlay1}}",
+                "align": "start",
+                "lines": 1,
+                "upper": true,
+                "wrap": true,
+                "when": "miniTime"
+              }
+            ]
+          },
+          {
+            "type": "column",
+            "gap": 0,
+            "when": "@lyrics",
+            "blocks": [
+              {
+                "type": "column",
+                "gap": 0,
+                "when": "miniLyrics",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "> {line}",
+                    "when": "@singing",
+                    "size": 10,
+                    "weight": "medium",
+                    "color": "$accentColour|{{mauve}}",
+                    "align": "center",
+                    "lines": 1
+                  },
+                  {
+                    "type": "text",
+                    "text": "> ...",
+                    "when": "!@singing",
+                    "size": 10,
+                    "weight": "medium",
+                    "color": "$accentColour|{{mauve}}",
+                    "align": "center",
+                    "lines": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 12
+      },
+      {
+        "type": "button",
+        "action": "previous",
+        "size": 30,
+        "fill": "#00000000",
+        "color": "$miniSkipColour|{{subtext0}}"
+      },
+      {
+        "type": "button",
+        "action": "playPause",
+        "size": 34,
+        "fill": "#00000000",
+        "color": "$miniPlayColour|$accentColour|{{mauve}}"
+      },
+      {
+        "type": "button",
+        "action": "next",
+        "size": 30,
+        "fill": "#00000000",
+        "color": "$miniSkipColour|{{subtext0}}"
+      }
+    ]
+  },
+  "sheet": {
+    "surface": "{{mantle}}",
+    "rowSurface": "{{surface0}}",
+    "ink": "{{text}}",
+    "accent": "$accentColour|{{mauve}}",
+    "corner": 0,
+    "rowCorner": 0,
+    "dim": 0.6,
+    "stroke": 1,
+    "strokeColor": "{{surface1}}"
+  },
+  "menu": {
+    "layout": "pill",
+    "dim": 0.6,
+    "fill": "{{mantle}}",
+    "activeFill": "$accentColour|{{mauve}}",
+    "ink": "{{text}}",
+    "labelColor": "{{text}}",
+    "labelFill": "{{surface0}}",
+    "corner": 0,
+    "stroke": 1,
+    "strokeColor": "{{surface1}}"
+  },
+  "floating": {
+    "bubble": "{{mantle}}",
+    "ink": "$accentColour|{{mauve}}",
+    "waiting": "{{overlay1}}",
+    "soft": "{{subtext0}}",
+    "progressColor": "$accentColour|{{mauve}}",
+    "trackColor": "{{surface0}}",
+    "corner": 0,
+    "tail": false,
+    "border": 1,
+    "borderColor": "{{surface1}}",
+    "coverShape": "square",
+    "coverCorner": 0,
+    "shadow": false
+  },
+  "player": {
+    "name": "Catppuccin Terminal",
+    "background": {
+      "type": "color",
+      "color": "$pBackground|{{base}}"
+    },
+    "dim": 0,
+    "padding": 24,
+    "align": "start",
+    "handle": true,
+    "menuButton": "hidden",
+    "scroll": true,
+    "header": [
+      {
+        "type": "box",
+        "width": 180,
+        "padding": 0,
+        "gap": 0,
+        "corner": 2,
+        "fill": "#00000000",
+        "align": "start",
+        "action": "menu",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "~/playing/{queueTitle}",
+            "size": 11,
+            "weight": "bold",
+            "color": "$pTitle|{{text}}",
+            "align": "start",
+            "wrap": true,
+            "lines": 1
+          },
+          {
+            "type": "text",
+            "text": "█",
+            "size": 11,
+            "weight": "bold",
+            "color": "$pHighlight|$accentColour|{{mauve}}",
+            "wrap": true,
+            "when": "blinkCursor",
+            "animate": {
+              "keyframes": "blink",
+              "duration": 1000,
+              "easing": "steps(1)",
+              "run": "always"
+            }
+          }
+        ],
+        "direction": "row"
+      },
+      {
+        "type": "space",
+        "grow": true
+      },
+      {
+        "type": "text",
+        "text": "{clock}",
+        "size": 9,
+        "weight": "medium",
+        "color": "$pClock|{{overlay1}}",
+        "upper": true,
+        "wrap": true,
+        "when": "showClock"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "shape",
+        "shape": "line",
+        "height": 1,
+        "color": "$pRules|{{surface1}}"
+      },
+      {
+        "type": "space",
+        "size": 11,
+        "when": "showCover"
+      },
+      {
+        "type": "row",
+        "when": "showCover",
+        "gap": 12,
+        "blocks": [
+          {
+            "type": "box",
+            "height": 144,
+            "padding": 0,
+            "gap": 3,
+            "corner": 0,
+            "fill": "#00000000",
+            "align": "start",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "NOW PLAYING",
+                "size": 10,
+                "weight": "bold",
+                "color": "$pLabels|{{subtext0}}",
+                "align": "start",
+                "command": "cat «now playing»"
+              },
+              {
+                "type": "box",
+                "padding": 0,
+                "gap": 0,
+                "corner": 2,
+                "fill": "#00000000",
+                "align": "start",
+                "action": "songDetails",
+                "blocks": [
+                  {
+                    "type": "title",
+                    "size": 21,
+                    "weight": "bold",
+                    "color": "$pTitle|{{text}}",
+                    "align": "start",
+                    "lines": 2,
+                    "upper": true,
+                    "wrap": true,
+                    "when": "!compactMode"
+                  },
+                  {
+                    "type": "title",
+                    "size": 18,
+                    "weight": "bold",
+                    "color": "$pTitle|{{text}}",
+                    "align": "start",
+                    "lines": 2,
+                    "upper": true,
+                    "wrap": true,
+                    "when": "compactMode"
+                  }
+                ]
+              },
+              {
+                "type": "box",
+                "padding": 0,
+                "gap": 0,
+                "corner": 2,
+                "fill": "#00000000",
+                "align": "start",
+                "action": "artist",
+                "blocks": [
+                  {
+                    "type": "artist",
+                    "size": 15,
+                    "weight": "medium",
+                    "color": "$pMeta|{{subtext0}}",
+                    "align": "start",
+                    "lines": 1,
+                    "upper": true
+                  }
+                ]
+              },
+              {
+                "type": "box",
+                "padding": 0,
+                "gap": 0,
+                "corner": 2,
+                "fill": "#00000000",
+                "align": "start",
+                "action": "album",
+                "blocks": [
+                  {
+                    "type": "album",
+                    "size": 13,
+                    "weight": "normal",
+                    "color": "$pMeta|{{subtext0}}",
+                    "align": "start",
+                    "lines": 1,
+                    "upper": true
+                  }
+                ]
+              },
+              {
+                "type": "space",
+                "grow": true
+              },
+              {
+                "type": "box",
+                "when": "showCodec",
+                "padding": 0,
+                "gap": 0,
+                "corner": 2,
+                "fill": "#00000000",
+                "align": "start",
+                "sheet": "streamInfo",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "[ {codec} ]",
+                    "size": 10,
+                    "weight": "bold",
+                    "color": "$pHighlight|$accentColour|{{mauve}}",
+                    "upper": true,
+                    "align": "start",
+                    "wrap": true,
+                    "spacing": 0.04
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "when": "coverAction=album",
+            "width": 144,
+            "height": 144,
+            "padding": 0,
+            "gap": 0,
+            "corner": 4,
+            "fill": "#00000000",
+            "action": "album",
+            "blocks": [
+              {
+                "type": "cover",
+                "width": 144,
+                "height": 144,
+                "fit": "crop",
+                "corner": 4,
+                "shadow": false,
+                "media": [
+                  "animated"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "when": "coverAction=menu",
+            "width": 144,
+            "height": 144,
+            "padding": 0,
+            "gap": 0,
+            "corner": 4,
+            "fill": "#00000000",
+            "action": "menu",
+            "blocks": [
+              {
+                "type": "cover",
+                "width": 144,
+                "height": 144,
+                "fit": "crop",
+                "corner": 4,
+                "shadow": false,
+                "media": [
+                  "animated"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "when": "coverAction=lyrics",
+            "width": 144,
+            "height": 144,
+            "padding": 0,
+            "gap": 0,
+            "corner": 4,
+            "fill": "#00000000",
+            "action": "lyrics",
+            "blocks": [
+              {
+                "type": "cover",
+                "width": 144,
+                "height": 144,
+                "fit": "crop",
+                "corner": 4,
+                "shadow": false,
+                "media": [
+                  "animated"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "when": "coverAction=queue",
+            "width": 144,
+            "height": 144,
+            "padding": 0,
+            "gap": 0,
+            "corner": 4,
+            "fill": "#00000000",
+            "action": "queue",
+            "blocks": [
+              {
+                "type": "cover",
+                "width": 144,
+                "height": 144,
+                "fit": "crop",
+                "corner": 4,
+                "shadow": false,
+                "media": [
+                  "animated"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "when": "coverAction=artist",
+            "width": 144,
+            "height": 144,
+            "padding": 0,
+            "gap": 0,
+            "corner": 4,
+            "fill": "#00000000",
+            "action": "artist",
+            "blocks": [
+              {
+                "type": "cover",
+                "width": 144,
+                "height": 144,
+                "fit": "crop",
+                "corner": 4,
+                "shadow": false,
+                "media": [
+                  "animated"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "when": "coverAction=streamInfo",
+            "width": 144,
+            "height": 144,
+            "padding": 0,
+            "gap": 0,
+            "corner": 4,
+            "fill": "#00000000",
+            "sheet": "streamInfo",
+            "blocks": [
+              {
+                "type": "cover",
+                "width": 144,
+                "height": 144,
+                "fit": "crop",
+                "corner": 4,
+                "shadow": false,
+                "media": [
+                  "animated"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "when": "coverAction=equalizer",
+            "width": 144,
+            "height": 144,
+            "padding": 0,
+            "gap": 0,
+            "corner": 4,
+            "fill": "#00000000",
+            "action": "equalizer",
+            "blocks": [
+              {
+                "type": "cover",
+                "width": 144,
+                "height": 144,
+                "fit": "crop",
+                "corner": 4,
+                "shadow": false,
+                "media": [
+                  "animated"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "when": "coverAction=songDetails",
+            "width": 144,
+            "height": 144,
+            "padding": 0,
+            "gap": 0,
+            "corner": 4,
+            "fill": "#00000000",
+            "action": "songDetails",
+            "blocks": [
+              {
+                "type": "cover",
+                "width": 144,
+                "height": 144,
+                "fit": "crop",
+                "corner": 4,
+                "shadow": false,
+                "media": [
+                  "animated"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "when": "coverAction=like",
+            "width": 144,
+            "height": 144,
+            "padding": 0,
+            "gap": 0,
+            "corner": 4,
+            "fill": "#00000000",
+            "action": "like",
+            "blocks": [
+              {
+                "type": "cover",
+                "width": 144,
+                "height": 144,
+                "fit": "crop",
+                "corner": 4,
+                "shadow": false,
+                "media": [
+                  "animated"
+                ]
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "when": "coverAction=video",
+            "width": 144,
+            "height": 144,
+            "padding": 0,
+            "gap": 0,
+            "corner": 4,
+            "fill": "#00000000",
+            "action": "fullVideo",
+            "blocks": [
+              {
+                "type": "cover",
+                "width": 144,
+                "height": 144,
+                "fit": "crop",
+                "corner": 4,
+                "shadow": false,
+                "media": [
+                  "animated"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 3,
+        "when": "showCover"
+      },
+      {
+        "type": "box",
+        "when": "!showCover",
+        "padding": 0,
+        "gap": 0,
+        "corner": 0,
+        "fill": "#00000000",
+        "align": "start",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "NOW PLAYING",
+            "size": 10,
+            "weight": "bold",
+            "color": "$pLabels|{{subtext0}}",
+            "align": "start",
+            "command": "cat «now playing»"
+          },
+          {
+            "type": "box",
+            "padding": 0,
+            "gap": 0,
+            "corner": 2,
+            "fill": "#00000000",
+            "align": "start",
+            "action": "songDetails",
+            "blocks": [
+              {
+                "type": "title",
+                "size": 24,
+                "weight": "bold",
+                "color": "$pTitle|{{text}}",
+                "align": "start",
+                "lines": 3,
+                "upper": true,
+                "wrap": true,
+                "when": "!compactMode"
+              },
+              {
+                "type": "title",
+                "size": 20,
+                "weight": "bold",
+                "color": "$pTitle|{{text}}",
+                "align": "start",
+                "lines": 3,
+                "upper": true,
+                "wrap": true,
+                "when": "compactMode"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "padding": 0,
+            "gap": 0,
+            "corner": 2,
+            "fill": "#00000000",
+            "align": "start",
+            "action": "artist",
+            "blocks": [
+              {
+                "type": "artist",
+                "size": 16,
+                "weight": "medium",
+                "color": "$pMeta|{{subtext0}}",
+                "align": "start",
+                "lines": 1,
+                "upper": true
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "padding": 0,
+            "gap": 0,
+            "corner": 2,
+            "fill": "#00000000",
+            "align": "start",
+            "action": "album",
+            "blocks": [
+              {
+                "type": "album",
+                "size": 13,
+                "weight": "normal",
+                "color": "$pMeta|{{subtext0}}",
+                "align": "start",
+                "lines": 1,
+                "upper": true
+              }
+            ]
+          },
+          {
+            "type": "space",
+            "size": 8
+          },
+          {
+            "type": "box",
+            "when": "showCodec",
+            "padding": 0,
+            "gap": 0,
+            "corner": 2,
+            "fill": "#00000000",
+            "align": "start",
+            "sheet": "streamInfo",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "[ {codec} ]",
+                "size": 10,
+                "weight": "bold",
+                "color": "$pHighlight|$accentColour|{{mauve}}",
+                "upper": true,
+                "align": "start",
+                "wrap": true,
+                "spacing": 0.04
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "box",
+        "when": "showExtendedMetadata",
+        "padding": 0,
+        "gap": 0,
+        "corner": 2,
+        "fill": "#00000000",
+        "align": "start",
+        "sheet": "streamInfo",
+        "blocks": [
+          {
+            "type": "space",
+            "size": 4
+          },
+          {
+            "type": "text",
+            "text": "[ {quality}  ·  {khz} kHz  ·  {bits}-BIT  ·  {kbps} kbps  ·  {size} MB ]",
+            "size": 10,
+            "weight": "bold",
+            "color": "$pHighlight|$accentColour|{{mauve}}",
+            "upper": true,
+            "align": "start",
+            "wrap": true
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 24,
+        "when": "!compactMode"
+      },
+      {
+        "type": "space",
+        "size": 12,
+        "when": "compactMode"
+      },
+      {
+        "type": "progress",
+        "style": "line",
+        "color": "$pProgress|$accentColour|{{mauve}}",
+        "track": "{{surface0}}",
+        "times": false,
+        "seek": true
+      },
+      {
+        "type": "row",
+        "gap": 6,
+        "blocks": [
+          {
+            "type": "time",
+            "show": "elapsed",
+            "size": 11,
+            "weight": "semibold",
+            "color": "$pMeta|{{subtext0}}",
+            "align": "start"
+          },
+          {
+            "type": "space",
+            "grow": true
+          },
+          {
+            "type": "time",
+            "show": "length",
+            "size": 11,
+            "weight": "semibold",
+            "color": "$pMeta|{{subtext0}}",
+            "align": "end"
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 18,
+        "when": "!compactMode"
+      },
+      {
+        "type": "space",
+        "size": 9,
+        "when": "compactMode"
+      },
+      {
+        "type": "row",
+        "gap": 8,
+        "blocks": [
+          {
+            "type": "space",
+            "grow": true
+          },
+          {
+            "type": "box",
+            "action": "shuffle",
+            "width": 52,
+            "padding": 0,
+            "corner": 0,
+            "gap": 0,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "󰒞",
+                "size": 30,
+                "color": "{{overlay0}}",
+                "align": "center",
+                "lines": 1,
+                "when": "!@shuffle"
+              },
+              {
+                "type": "text",
+                "text": "󰒝",
+                "size": 30,
+                "color": "$pHighlight|$accentColour|{{mauve}}",
+                "align": "center",
+                "lines": 1,
+                "when": "@shuffle"
+              }
+            ]
+          },
+          {
+            "type": "controls",
+            "size": 56,
+            "style": "plain",
+            "color": "#00000000",
+            "icon": "$pControls|{{text}}"
+          },
+          {
+            "type": "box",
+            "action": "repeat",
+            "width": 52,
+            "padding": 0,
+            "corner": 0,
+            "gap": 0,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "󰑗",
+                "size": 30,
+                "color": "{{overlay0}}",
+                "align": "center",
+                "lines": 1,
+                "when": "!@repeat"
+              },
+              {
+                "type": "box",
+                "padding": 0,
+                "corner": 0,
+                "gap": 0,
+                "when": "@repeat",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "󰑖",
+                    "size": 30,
+                    "color": "$pHighlight|$accentColour|{{mauve}}",
+                    "align": "center",
+                    "lines": 1,
+                    "when": "!@repeatOne"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "󰑘",
+                "size": 30,
+                "color": "$pHighlight|$accentColour|{{mauve}}",
+                "align": "center",
+                "lines": 1,
+                "when": "@repeatOne"
+              }
+            ]
+          },
+          {
+            "type": "space",
+            "grow": true
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 22,
+        "when": "!compactMode"
+      },
+      {
+        "type": "space",
+        "size": 11,
+        "when": "compactMode"
+      },
+      {
+        "type": "box",
+        "padding": 0,
+        "gap": 0,
+        "corner": 2,
+        "fill": "#00000000",
+        "align": "start",
+        "action": "lyrics",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "LYRICS",
+            "size": 10,
+            "weight": "bold",
+            "color": "$pLabels|{{subtext0}}",
+            "align": "start",
+            "command": "tail -f «lyrics».lrc"
+          }
+        ],
+        "when": "showLyrics"
+      },
+      {
+        "type": "column",
+        "gap": 0,
+        "when": "showLyrics",
+        "blocks": [
+          {
+            "type": "column",
+            "gap": 0,
+            "when": "lyricsReadings",
+            "blocks": [
+              {
+                "type": "lyrics",
+                "style": "flow",
+                "height": 90,
+                "size": 16,
+                "color": "$pLyricsDim|{{subtext0}}",
+                "active": "$pLyrics|$accentColour|{{mauve}}",
+                "prefix": "> ",
+                "align": "start",
+                "linesAbove": 1,
+                "translation": true,
+                "when": "lyricsLines=3"
+              },
+              {
+                "type": "lyrics",
+                "style": "flow",
+                "height": 146,
+                "size": 16,
+                "color": "$pLyricsDim|{{subtext0}}",
+                "active": "$pLyrics|$accentColour|{{mauve}}",
+                "prefix": "> ",
+                "align": "start",
+                "linesAbove": 1,
+                "translation": true,
+                "when": "lyricsLines=5"
+              },
+              {
+                "type": "lyrics",
+                "style": "flow",
+                "height": 202,
+                "size": 16,
+                "color": "$pLyricsDim|{{subtext0}}",
+                "active": "$pLyrics|$accentColour|{{mauve}}",
+                "prefix": "> ",
+                "align": "start",
+                "linesAbove": 2,
+                "translation": true,
+                "when": "lyricsLines=7"
+              },
+              {
+                "type": "lyrics",
+                "style": "flow",
+                "height": 258,
+                "size": 16,
+                "color": "$pLyricsDim|{{subtext0}}",
+                "active": "$pLyrics|$accentColour|{{mauve}}",
+                "prefix": "> ",
+                "align": "start",
+                "linesAbove": 2,
+                "translation": true,
+                "when": "lyricsLines=9"
+              }
+            ]
+          },
+          {
+            "type": "column",
+            "gap": 0,
+            "when": "!lyricsReadings",
+            "blocks": [
+              {
+                "type": "lyrics",
+                "style": "flow",
+                "height": 90,
+                "size": 16,
+                "color": "$pLyricsDim|{{subtext0}}",
+                "active": "$pLyrics|$accentColour|{{mauve}}",
+                "prefix": "> ",
+                "align": "start",
+                "linesAbove": 1,
+                "translation": false,
+                "when": "lyricsLines=3"
+              },
+              {
+                "type": "lyrics",
+                "style": "flow",
+                "height": 146,
+                "size": 16,
+                "color": "$pLyricsDim|{{subtext0}}",
+                "active": "$pLyrics|$accentColour|{{mauve}}",
+                "prefix": "> ",
+                "align": "start",
+                "linesAbove": 1,
+                "translation": false,
+                "when": "lyricsLines=5"
+              },
+              {
+                "type": "lyrics",
+                "style": "flow",
+                "height": 202,
+                "size": 16,
+                "color": "$pLyricsDim|{{subtext0}}",
+                "active": "$pLyrics|$accentColour|{{mauve}}",
+                "prefix": "> ",
+                "align": "start",
+                "linesAbove": 2,
+                "translation": false,
+                "when": "lyricsLines=7"
+              },
+              {
+                "type": "lyrics",
+                "style": "flow",
+                "height": 258,
+                "size": 16,
+                "color": "$pLyricsDim|{{subtext0}}",
+                "active": "$pLyrics|$accentColour|{{mauve}}",
+                "prefix": "> ",
+                "align": "start",
+                "linesAbove": 2,
+                "translation": false,
+                "when": "lyricsLines=9"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 16,
+        "when": "!compactMode"
+      },
+      {
+        "type": "space",
+        "size": 8,
+        "when": "compactMode"
+      },
+      {
+        "type": "box",
+        "when": "showVisualizer",
+        "padding": 0,
+        "gap": 0,
+        "corner": 2,
+        "fill": "#00000000",
+        "align": "start",
+        "action": "equalizer",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "AUDIO VISUALIZER",
+            "size": 10,
+            "weight": "bold",
+            "color": "$pLabels|{{subtext0}}",
+            "align": "start",
+            "command": "cat /dev/audio"
+          }
+        ]
+      },
+      {
+        "type": "column",
+        "gap": 0,
+        "when": "showVisualizer",
+        "blocks": [
+          {
+            "type": "visualizer",
+            "style": "mirror",
+            "count": 32,
+            "height": 76,
+            "color": "$pVisualizer|$accentColour|{{mauve}}",
+            "fill": 0.55,
+            "round": false,
+            "when": "visualizerStyle=mirror"
+          },
+          {
+            "type": "visualizer",
+            "style": "bars",
+            "count": 32,
+            "height": 76,
+            "color": "$pVisualizer|$accentColour|{{mauve}}",
+            "fill": 0.55,
+            "round": false,
+            "when": "visualizerStyle=bars"
+          },
+          {
+            "type": "visualizer",
+            "style": "wave",
+            "count": 32,
+            "height": 76,
+            "color": "$pVisualizer|$accentColour|{{mauve}}",
+            "fill": 0.55,
+            "round": false,
+            "when": "visualizerStyle=wave"
+          },
+          {
+            "type": "visualizer",
+            "style": "dots",
+            "count": 32,
+            "height": 76,
+            "color": "$pVisualizer|$accentColour|{{mauve}}",
+            "fill": 0.55,
+            "round": false,
+            "when": "visualizerStyle=dots"
+          },
+          {
+            "type": "visualizer",
+            "style": "ring",
+            "count": 32,
+            "height": 76,
+            "color": "$pVisualizer|$accentColour|{{mauve}}",
+            "fill": 0.55,
+            "round": false,
+            "when": "visualizerStyle=ring"
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 12,
+        "when": "showVisualizer"
+      },
+      {
+        "type": "column",
+        "when": "showUpNext",
+        "gap": 0,
+        "blocks": [
+          {
+            "type": "box",
+            "when": "upNextStyle=card",
+            "padding": 0,
+            "gap": 0,
+            "corner": 2,
+            "fill": "#00000000",
+            "align": "start",
+            "action": "queue",
+            "blocks": [
+              {
+                "type": "space",
+                "size": 10
+              },
+              {
+                "type": "text",
+                "text": "UP NEXT",
+                "size": 10,
+                "weight": "bold",
+                "color": "$pLabels|{{subtext0}}",
+                "align": "start",
+                "command": "head -n 1 «queue»"
+              },
+              {
+                "type": "text",
+                "text": "{next}",
+                "size": 16,
+                "weight": "bold",
+                "color": "$pTitle|{{text}}",
+                "upper": true,
+                "align": "start",
+                "lines": 2,
+                "wrap": true
+              },
+              {
+                "type": "text",
+                "text": "{nextArtist}",
+                "size": 12,
+                "weight": "medium",
+                "color": "$pMeta|{{subtext0}}",
+                "upper": true,
+                "align": "start",
+                "lines": 1,
+                "wrap": true
+              },
+              {
+                "type": "text",
+                "text": "[ QUEUE {queuePosition} / {queueSize} ]",
+                "size": 9,
+                "weight": "medium",
+                "color": "$pHighlight|$accentColour|{{mauve}}",
+                "upper": true,
+                "align": "start",
+                "wrap": true
+              }
+            ]
+          },
+          {
+            "type": "column",
+            "when": "upNextStyle=tree",
+            "gap": 4,
+            "blocks": [
+              {
+                "type": "space",
+                "size": 10
+              },
+              {
+                "type": "text",
+                "text": "UP NEXT  {queuePosition}/{queueSize}",
+                "size": 10,
+                "weight": "bold",
+                "color": "$pLabels|{{subtext0}}",
+                "align": "start",
+                "command": "head «queue»"
+              },
+              {
+                "type": "queue",
+                "style": "tree",
+                "limit": 6,
+                "size": 13,
+                "color": "$pTitle|{{text}}",
+                "artistColor": "$pMeta|{{subtext0}}",
+                "height": 200
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 22,
+        "when": "!compactMode"
+      },
+      {
+        "type": "space",
+        "size": 11,
+        "when": "compactMode"
+      },
+      {
+        "type": "row",
+        "gap": 8,
+        "when": "showVolume",
+        "blocks": [
+          {
+            "type": "box",
+            "width": 98,
+            "direction": "row",
+            "gap": 8,
+            "padding": 0,
+            "corner": 2,
+            "fill": "#00000000",
+            "align": "start",
+            "action": "equalizer",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "VOL",
+                "size": 10,
+                "weight": "bold",
+                "color": "$pLabels|{{subtext0}}",
+                "wrap": true
+              },
+              {
+                "type": "text",
+                "text": "[{volume}%]",
+                "size": 11,
+                "weight": "medium",
+                "color": "{{text}}",
+                "wrap": true
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "padding": 0,
+            "gap": 0,
+            "corner": 2,
+            "fill": "#00000000",
+            "align": "end",
+            "sheet": "output",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "[ 󰋋  {device} ]",
+                "size": 10,
+                "weight": "medium",
+                "color": "$pMeta|{{subtext0}}",
+                "upper": true,
+                "align": "end",
+                "wrap": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 12,
+        "when": "!compactMode"
+      },
+      {
+        "type": "space",
+        "size": 6,
+        "when": "compactMode"
+      },
+      {
+        "type": "shape",
+        "shape": "line",
+        "height": 1,
+        "color": "$pRules|{{surface1}}"
+      }
+    ],
+    "customise": {
+      "title": "OPTIONS",
+      "settings": [
+        "accentColour",
+        "visualizerStyle",
+        "compactMode",
+        "showCover",
+        "coverAction",
+        "showLyrics",
+        "showCodec",
+        "showExtendedMetadata",
+        "showVisualizer",
+        "showVolume",
+        "showUpNext",
+        "showClock"
+      ]
+    },
+    "keyframes": {
+      "blink": {
+        "0%": {
+          "opacity": 1
+        },
+        "50%": {
+          "opacity": 0
+        },
+        "100%": {
+          "opacity": 0
+        }
+      }
+    }
+  },
+  "settings": [
+    {
+      "key": "accentColour",
+      "label": "Accent",
+      "type": "select",
+      "default": "{{mauve}}",
+      "options": [
+        {
+          "value": "{{rosewater}}",
+          "label": "Rosewater",
+          "look": {
+            "accentColor": "{{rosewater}}"
+          }
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "Flamingo",
+          "look": {
+            "accentColor": "{{flamingo}}"
+          }
+        },
+        {
+          "value": "{{pink}}",
+          "label": "Pink",
+          "look": {
+            "accentColor": "{{pink}}"
+          }
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "Mauve",
+          "look": {
+            "accentColor": "{{mauve}}"
+          }
+        },
+        {
+          "value": "{{red}}",
+          "label": "Red",
+          "look": {
+            "accentColor": "{{red}}"
+          }
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "Maroon",
+          "look": {
+            "accentColor": "{{maroon}}"
+          }
+        },
+        {
+          "value": "{{peach}}",
+          "label": "Peach",
+          "look": {
+            "accentColor": "{{peach}}"
+          }
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "Yellow",
+          "look": {
+            "accentColor": "{{yellow}}"
+          }
+        },
+        {
+          "value": "{{green}}",
+          "label": "Green",
+          "look": {
+            "accentColor": "{{green}}"
+          }
+        },
+        {
+          "value": "{{teal}}",
+          "label": "Teal",
+          "look": {
+            "accentColor": "{{teal}}"
+          }
+        },
+        {
+          "value": "{{sky}}",
+          "label": "Sky",
+          "look": {
+            "accentColor": "{{sky}}"
+          }
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "Sapphire",
+          "look": {
+            "accentColor": "{{sapphire}}"
+          }
+        },
+        {
+          "value": "{{blue}}",
+          "label": "Blue",
+          "look": {
+            "accentColor": "{{blue}}"
+          }
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "Lavender",
+          "look": {
+            "accentColor": "{{lavender}}"
+          }
+        }
+      ],
+      "description": "The theme's accent: highlights, the play button, the open tab and anything set to follow the accent"
+    },
+    {
+      "key": "artCorners",
+      "label": "Artwork corners in Mochy's screens",
+      "type": "select",
+      "default": "square",
+      "options": [
+        {
+          "value": "square",
+          "label": "square",
+          "look": {
+            "thumbnailCornerRadius": "0"
+          }
+        },
+        {
+          "value": "soft",
+          "label": "soft (6 dp)",
+          "look": {
+            "thumbnailCornerRadius": "6"
+          }
+        },
+        {
+          "value": "round",
+          "label": "round (14 dp)",
+          "look": {
+            "thumbnailCornerRadius": "14"
+          }
+        }
+      ],
+      "description": "Thumbnail corners on Mochy's own screens, like search results; the theme's pages stay square"
+    },
+    {
+      "key": "showCommands",
+      "label": "Shell commands on section titles",
+      "type": "toggle",
+      "default": "true",
+      "description": "e.g. > RECENT  [ls -t ~/history]; covers pages, the player and the lock screen"
+    },
+    {
+      "key": "nameStyle",
+      "label": "File name style in commands",
+      "type": "select",
+      "default": "kebab",
+      "options": [
+        {
+          "value": "kebab",
+          "label": "kebab-case (now-playing)"
+        },
+        {
+          "value": "snake",
+          "label": "snake_case (now_playing)"
+        },
+        {
+          "value": "pascal",
+          "label": "PascalCase (NowPlaying)"
+        }
+      ],
+      "description": "How multi-word file names read in section commands"
+    },
+    {
+      "key": "tuiPages",
+      "label": "TUI pages",
+      "type": "toggle",
+      "default": "true",
+      "description": "Replace Home, Library, Settings, playlists, albums and artists with terminal pages"
+    },
+    {
+      "key": "bootScreen",
+      "label": "Boot screen on cold start",
+      "type": "toggle",
+      "default": "true",
+      "description": "Typed boot lines when Mochy starts from cold"
+    },
+    {
+      "key": "blinkCursor",
+      "label": "Blinking cursor",
+      "type": "toggle",
+      "default": "true",
+      "description": "The █ cursor after the player and lock screen headers"
+    },
+    {
+      "key": "flickerTaps",
+      "label": "Flicker on tap",
+      "type": "toggle",
+      "default": "false",
+      "description": "Buttons flicker like an old terminal when tapped"
+    },
+    {
+      "key": "steppedMotion",
+      "label": "Stepped page transitions",
+      "type": "toggle",
+      "default": "false",
+      "description": "Low-fps flicker instead of slides"
+    },
+    {
+      "key": "homeTitle",
+      "label": "Home title",
+      "type": "text",
+      "default": "~/music",
+      "description": "Shown at the top of the home page"
+    },
+    {
+      "key": "homeSearch",
+      "label": "Home: search box",
+      "type": "toggle",
+      "default": "true",
+      "description": "The / grep box that opens search"
+    },
+    {
+      "key": "homeNowPlaying",
+      "label": "Home: now playing",
+      "type": "toggle",
+      "default": "true",
+      "description": "The now playing card"
+    },
+    {
+      "key": "homePinned",
+      "label": "Home: pinned",
+      "type": "toggle",
+      "default": "true",
+      "description": "Speed dial items pinned from a ••• menu"
+    },
+    {
+      "key": "homeRecent",
+      "label": "Home: recent tracks",
+      "type": "toggle",
+      "default": "true",
+      "description": "Recently played songs"
+    },
+    {
+      "key": "recentCount",
+      "label": "Home: recent tracks shown",
+      "type": "select",
+      "default": "8",
+      "options": [
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "8",
+          "label": "8"
+        },
+        {
+          "value": "12",
+          "label": "12"
+        },
+        {
+          "value": "20",
+          "label": "20"
+        }
+      ],
+      "description": "How many recent songs the home page lists"
+    },
+    {
+      "key": "homePlaylists",
+      "label": "Home: playlists",
+      "type": "toggle",
+      "default": "true",
+      "description": "Liked, offline, top 50 and cached covers, then your playlists"
+    },
+    {
+      "key": "homeStats",
+      "label": "Home: stats",
+      "type": "toggle",
+      "default": "true",
+      "description": "Listening stats summary"
+    },
+    {
+      "key": "homeGoto",
+      "label": "Home: goto links",
+      "type": "toggle",
+      "default": "true",
+      "description": "[ history ] [ stats ] [ audio lab ] buttons"
+    },
+    {
+      "key": "libTab",
+      "label": "Library tab",
+      "type": "select",
+      "default": "playlists",
+      "options": [
+        {
+          "value": "playlists",
+          "label": "playlists"
+        },
+        {
+          "value": "songs",
+          "label": "songs"
+        },
+        {
+          "value": "albums",
+          "label": "albums"
+        },
+        {
+          "value": "artists",
+          "label": "artists"
+        }
+      ],
+      "description": "The tab the library opens on"
+    },
+    {
+      "key": "libLayout",
+      "label": "Library layout",
+      "type": "select",
+      "default": "mixed",
+      "options": [
+        {
+          "value": "mixed",
+          "label": "playlists as a list, albums and artists as a grid"
+        },
+        {
+          "value": "list",
+          "label": "list"
+        },
+        {
+          "value": "grid",
+          "label": "grid"
+        },
+        {
+          "value": "compact",
+          "label": "compact list"
+        }
+      ],
+      "description": "How the library's playlists, albums and artists tabs lay out"
+    },
+    {
+      "key": "songFilter",
+      "label": "Filter box on song lists",
+      "type": "toggle",
+      "default": "true",
+      "description": "the search field above playlist, album and library songs; its icon and text are Mochy's own"
+    },
+    {
+      "key": "songRows",
+      "label": "Song rows",
+      "type": "select",
+      "default": "both",
+      "options": [
+        {
+          "value": "both",
+          "label": "track numbers and covers"
+        },
+        {
+          "value": "covers",
+          "label": "covers only"
+        },
+        {
+          "value": "numbers",
+          "label": "track numbers only"
+        },
+        {
+          "value": "plain",
+          "label": "titles only"
+        }
+      ],
+      "description": "What song lists show beside each title on library, playlist, album and artist pages"
+    },
+    {
+      "key": "terminalDetail",
+      "label": "Terminal album and playlist headers",
+      "type": "toggle",
+      "default": "true",
+      "description": "Framed terminal header on Mochy's own album and playlist screens"
+    },
+    {
+      "key": "headerCover",
+      "label": "Playlist and album cover",
+      "type": "select",
+      "default": "medium",
+      "options": [
+        {
+          "value": "small",
+          "label": "small"
+        },
+        {
+          "value": "medium",
+          "label": "medium"
+        },
+        {
+          "value": "large",
+          "label": "large"
+        },
+        {
+          "value": "hidden",
+          "label": "hidden"
+        }
+      ],
+      "description": "Size of the cover at the top of playlist and album pages"
+    },
+    {
+      "key": "showPath",
+      "label": "Playlist path line",
+      "type": "toggle",
+      "default": "true",
+      "description": "The ~/music/<playlist> line under a playlist's title; follows the Home title setting"
+    },
+    {
+      "key": "showAddSongs",
+      "label": "Add songs button",
+      "type": "toggle",
+      "default": "true",
+      "description": "[ + add songs ] at the end of a playlist, which opens search"
+    },
+    {
+      "key": "showMochyView",
+      "label": "Open Mochy view button",
+      "type": "toggle",
+      "default": "true",
+      "description": "[ open mochy view ] at the end of playlist and album pages"
+    },
+    {
+      "key": "compactMode",
+      "label": "Compact mode",
+      "type": "toggle",
+      "default": "false",
+      "description": "Smaller title and tighter spacing on the now playing screen"
+    },
+    {
+      "key": "showCover",
+      "label": "Show album cover",
+      "type": "toggle",
+      "default": "true",
+      "description": "The album cover on the now playing screen"
+    },
+    {
+      "key": "coverAction",
+      "label": "Cover tap action",
+      "type": "select",
+      "default": "album",
+      "options": [
+        {
+          "value": "album",
+          "label": "Open album"
+        },
+        {
+          "value": "menu",
+          "label": "Open player menu"
+        },
+        {
+          "value": "lyrics",
+          "label": "Open fullscreen lyrics"
+        },
+        {
+          "value": "queue",
+          "label": "Open queue"
+        },
+        {
+          "value": "artist",
+          "label": "Open artist"
+        },
+        {
+          "value": "streamInfo",
+          "label": "Audio stream info"
+        },
+        {
+          "value": "equalizer",
+          "label": "Open equalizer"
+        },
+        {
+          "value": "songDetails",
+          "label": "Song details"
+        },
+        {
+          "value": "like",
+          "label": "Like / favourite"
+        },
+        {
+          "value": "video",
+          "label": "Play the video full screen"
+        }
+      ],
+      "description": "What tapping the cover on the now playing screen does"
+    },
+    {
+      "key": "showLyrics",
+      "label": "Show lyrics",
+      "type": "toggle",
+      "default": "true",
+      "description": "Synced lyrics on the now playing screen"
+    },
+    {
+      "key": "lyricsLines",
+      "label": "Lyric lines shown",
+      "type": "select",
+      "default": "7",
+      "options": [
+        {
+          "value": "3",
+          "label": "3 lines"
+        },
+        {
+          "value": "5",
+          "label": "5 lines"
+        },
+        {
+          "value": "7",
+          "label": "7 lines"
+        },
+        {
+          "value": "9",
+          "label": "9 lines"
+        }
+      ],
+      "description": "How many lyric lines the now playing screen shows at once"
+    },
+    {
+      "key": "lyricsReadings",
+      "label": "Romanisation under the sung line",
+      "type": "toggle",
+      "default": "false",
+      "description": "Translation if there is one, else romanisation; Mochy draws it a little smaller in a faded accent"
+    },
+    {
+      "key": "showCodec",
+      "label": "Show audio format badge",
+      "type": "toggle",
+      "default": "true",
+      "description": "The [ codec ] badge next to the title"
+    },
+    {
+      "key": "showExtendedMetadata",
+      "label": "Show extended audio metadata",
+      "type": "toggle",
+      "default": "false",
+      "description": "Quality, sample rate, bit depth, bitrate and file size under the title"
+    },
+    {
+      "key": "showVisualizer",
+      "label": "Show audio visualizer",
+      "type": "toggle",
+      "default": "true",
+      "description": "The audio visualizer on the now playing screen"
+    },
+    {
+      "key": "visualizerStyle",
+      "label": "Visualizer style",
+      "type": "select",
+      "default": "mirror",
+      "options": [
+        {
+          "value": "mirror",
+          "label": "Mirror",
+          "description": "Symmetrical bars from the centre"
+        },
+        {
+          "value": "bars",
+          "label": "Spectrum",
+          "description": "Classic bars from the bottom"
+        },
+        {
+          "value": "wave",
+          "label": "Waveform",
+          "description": "A smooth audio line"
+        },
+        {
+          "value": "dots",
+          "label": "Dot Matrix",
+          "description": "A dot riding each frequency column"
+        },
+        {
+          "value": "ring",
+          "label": "Ring",
+          "description": "Radial frequency bars"
+        }
+      ],
+      "description": "Shape of the audio visualizer"
+    },
+    {
+      "key": "showVolume",
+      "label": "Show volume and output device",
+      "type": "toggle",
+      "default": "true",
+      "description": "Volume and output device at the bottom of the now playing screen"
+    },
+    {
+      "key": "showUpNext",
+      "label": "Show Up Next queue",
+      "type": "toggle",
+      "default": "true",
+      "description": "The next songs in the queue on the now playing screen"
+    },
+    {
+      "key": "upNextStyle",
+      "label": "Up Next style",
+      "type": "select",
+      "default": "card",
+      "options": [
+        {
+          "value": "card",
+          "label": "Card",
+          "description": "Next track, artist and queue position"
+        },
+        {
+          "value": "tree",
+          "label": "Tree",
+          "description": "Interactive ASCII queue tree"
+        }
+      ],
+      "description": "Up Next as a boxed card or as a tree"
+    },
+    {
+      "key": "showClock",
+      "label": "Clock in player header",
+      "type": "toggle",
+      "default": "true",
+      "description": "The clock at the right of the player header"
+    },
+    {
+      "key": "miniLyrics",
+      "label": "Lyric line in mini player",
+      "type": "toggle",
+      "default": "true",
+      "description": "Live, centred under the song"
+    },
+    {
+      "key": "miniTime",
+      "label": "Mini player: time",
+      "type": "toggle",
+      "default": "true",
+      "description": "Elapsed and total time beside the artist"
+    },
+    {
+      "key": "terminalLyrics",
+      "label": "Terminal lyrics page",
+      "type": "toggle",
+      "default": "true",
+      "description": "Full lyrics page as a terminal readout"
+    },
+    {
+      "key": "treeQueue",
+      "label": "Tree queue",
+      "type": "toggle",
+      "default": "true",
+      "description": "Queue drawn as an ASCII tree"
+    },
+    {
+      "key": "barIcons",
+      "label": "Nav bar icons",
+      "type": "select",
+      "default": "follow",
+      "options": [
+        {
+          "value": "follow",
+          "label": "overlay1 (theme)"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "Colour of the tabs that aren't open"
+    },
+    {
+      "key": "barActive",
+      "label": "Nav bar open tab",
+      "type": "select",
+      "default": "follow",
+      "options": [
+        {
+          "value": "follow",
+          "label": "accent (theme)"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "Colour of the open tab and its underline"
+    },
+    {
+      "key": "pBackground",
+      "label": "Background",
+      "type": "select",
+      "default": "{{base}}",
+      "options": [
+        {
+          "value": "{{base}}",
+          "label": "base"
+        },
+        {
+          "value": "{{mantle}}",
+          "label": "mantle"
+        },
+        {
+          "value": "{{crust}}",
+          "label": "crust"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "Background of the now playing screen"
+    },
+    {
+      "key": "pTitle",
+      "label": "Track title",
+      "type": "select",
+      "default": "{{text}}",
+      "options": [
+        {
+          "value": "follow",
+          "label": "accent (theme)"
+        },
+        {
+          "value": "cover",
+          "label": "album art"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "Song title on the now playing screen"
+    },
+    {
+      "key": "pMeta",
+      "label": "Artist, album and times",
+      "type": "select",
+      "default": "{{subtext0}}",
+      "options": [
+        {
+          "value": "follow",
+          "label": "accent (theme)"
+        },
+        {
+          "value": "cover",
+          "label": "album art"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "Artist, album and times on the now playing screen"
+    },
+    {
+      "key": "pLabels",
+      "label": "Section labels",
+      "type": "select",
+      "default": "{{subtext0}}",
+      "options": [
+        {
+          "value": "follow",
+          "label": "accent (theme)"
+        },
+        {
+          "value": "cover",
+          "label": "album art"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "NOW PLAYING, LYRICS, UP NEXT and the other section labels"
+    },
+    {
+      "key": "pHighlight",
+      "label": "Badges, cursor and toggles",
+      "type": "select",
+      "default": "follow",
+      "options": [
+        {
+          "value": "follow",
+          "label": "accent (theme)"
+        },
+        {
+          "value": "cover",
+          "label": "album art"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "Badges, the cursor, the shuffle and repeat icons and other highlights"
+    },
+    {
+      "key": "pProgress",
+      "label": "Progress bar",
+      "type": "select",
+      "default": "follow",
+      "options": [
+        {
+          "value": "follow",
+          "label": "accent (theme)"
+        },
+        {
+          "value": "cover",
+          "label": "album art"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "The progress bar"
+    },
+    {
+      "key": "pControls",
+      "label": "Play controls",
+      "type": "select",
+      "default": "{{text}}",
+      "options": [
+        {
+          "value": "follow",
+          "label": "accent (theme)"
+        },
+        {
+          "value": "cover",
+          "label": "album art"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "Previous, play and next"
+    },
+    {
+      "key": "pLyrics",
+      "label": "Sung lyric line",
+      "type": "select",
+      "default": "follow",
+      "options": [
+        {
+          "value": "follow",
+          "label": "accent (theme)"
+        },
+        {
+          "value": "cover",
+          "label": "album art"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "The lyric line being sung"
+    },
+    {
+      "key": "pLyricsDim",
+      "label": "Other lyric lines",
+      "type": "select",
+      "default": "{{subtext0}}",
+      "options": [
+        {
+          "value": "follow",
+          "label": "accent (theme)"
+        },
+        {
+          "value": "cover",
+          "label": "album art"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "Lyric lines before and after the sung one"
+    },
+    {
+      "key": "pVisualizer",
+      "label": "Visualizer",
+      "type": "select",
+      "default": "follow",
+      "options": [
+        {
+          "value": "follow",
+          "label": "accent (theme)"
+        },
+        {
+          "value": "cover",
+          "label": "album art"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "The audio visualizer"
+    },
+    {
+      "key": "pClock",
+      "label": "Clock",
+      "type": "select",
+      "default": "{{overlay1}}",
+      "options": [
+        {
+          "value": "follow",
+          "label": "accent (theme)"
+        },
+        {
+          "value": "cover",
+          "label": "album art"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "The clock in the player header"
+    },
+    {
+      "key": "pRules",
+      "label": "Divider lines",
+      "type": "select",
+      "default": "{{surface1}}",
+      "options": [
+        {
+          "value": "follow",
+          "label": "accent (theme)"
+        },
+        {
+          "value": "cover",
+          "label": "album art"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "Divider lines between player sections"
+    },
+    {
+      "key": "miniTitleColour",
+      "label": "Mini player: title",
+      "type": "select",
+      "default": "follow",
+      "options": [
+        {
+          "value": "follow",
+          "label": "text (theme)"
+        },
+        {
+          "value": "cover",
+          "label": "album art"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "Colour of the song title"
+    },
+    {
+      "key": "miniMetaColour",
+      "label": "Mini player: artist and time",
+      "type": "select",
+      "default": "follow",
+      "options": [
+        {
+          "value": "follow",
+          "label": "overlay1 (theme)"
+        },
+        {
+          "value": "cover",
+          "label": "album art"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "Colour of the artist and time line"
+    },
+    {
+      "key": "miniPlayColour",
+      "label": "Mini player: play button",
+      "type": "select",
+      "default": "follow",
+      "options": [
+        {
+          "value": "follow",
+          "label": "accent (theme)"
+        },
+        {
+          "value": "cover",
+          "label": "album art"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "Colour of play and pause"
+    },
+    {
+      "key": "miniSkipColour",
+      "label": "Mini player: skip buttons",
+      "type": "select",
+      "default": "follow",
+      "options": [
+        {
+          "value": "follow",
+          "label": "subtext0 (theme)"
+        },
+        {
+          "value": "cover",
+          "label": "album art"
+        },
+        {
+          "value": "{{rosewater}}",
+          "label": "rosewater"
+        },
+        {
+          "value": "{{flamingo}}",
+          "label": "flamingo"
+        },
+        {
+          "value": "{{pink}}",
+          "label": "pink"
+        },
+        {
+          "value": "{{mauve}}",
+          "label": "mauve"
+        },
+        {
+          "value": "{{red}}",
+          "label": "red"
+        },
+        {
+          "value": "{{maroon}}",
+          "label": "maroon"
+        },
+        {
+          "value": "{{peach}}",
+          "label": "peach"
+        },
+        {
+          "value": "{{yellow}}",
+          "label": "yellow"
+        },
+        {
+          "value": "{{green}}",
+          "label": "green"
+        },
+        {
+          "value": "{{teal}}",
+          "label": "teal"
+        },
+        {
+          "value": "{{sky}}",
+          "label": "sky"
+        },
+        {
+          "value": "{{sapphire}}",
+          "label": "sapphire"
+        },
+        {
+          "value": "{{blue}}",
+          "label": "blue"
+        },
+        {
+          "value": "{{lavender}}",
+          "label": "lavender"
+        },
+        {
+          "value": "{{text}}",
+          "label": "text"
+        },
+        {
+          "value": "{{subtext1}}",
+          "label": "subtext1"
+        },
+        {
+          "value": "{{subtext0}}",
+          "label": "subtext0"
+        },
+        {
+          "value": "{{overlay2}}",
+          "label": "overlay2"
+        },
+        {
+          "value": "{{overlay1}}",
+          "label": "overlay1"
+        },
+        {
+          "value": "{{overlay0}}",
+          "label": "overlay0"
+        },
+        {
+          "value": "{{surface2}}",
+          "label": "surface2"
+        },
+        {
+          "value": "{{surface1}}",
+          "label": "surface1"
+        },
+        {
+          "value": "{{surface0}}",
+          "label": "surface0"
+        }
+      ],
+      "description": "Colour of previous and next"
+    }
+  ],
+  "pages": [
+    {
+      "id": "tui-home",
+      "title": "{$homeTitle}",
+      "replaces": [
+        "home"
+      ],
+      "when": "tuiPages",
+      "header": false,
+      "background": {
+        "type": "color",
+        "color": "{{base}}"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "{$homeTitle}"
+        },
+        {
+          "type": "card",
+          "route": "search",
+          "color": "{{mantle}}",
+          "corner": 0,
+          "padding": 14,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "/ grep songs, artists, albums..."
+            }
+          ],
+          "when": "homeSearch"
+        },
+        {
+          "type": "column",
+          "gap": 10,
+          "when": "homeNowPlaying",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "> NOW PLAYING",
+              "command": "cat «now playing»"
+            },
+            {
+              "type": "nowPlaying",
+              "corner": 0,
+              "showControls": true,
+              "showLyrics": false
+            }
+          ]
+        },
+        {
+          "type": "column",
+          "gap": 10,
+          "when": "homePinned",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "> PINNED",
+              "command": "ls ~/«pinned»"
+            },
+            {
+              "type": "speedDial",
+              "layout": "grid",
+              "columns": 3,
+              "limit": 9,
+              "corner": 0,
+              "empty": "(empty) pin something from its ••• menu"
+            }
+          ]
+        },
+        {
+          "type": "column",
+          "gap": 10,
+          "when": "homeRecent",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "> RECENT",
+              "command": "ls -t ~/«history»"
+            },
+            {
+              "type": "songs",
+              "source": "recent",
+              "layout": "compact",
+              "corner": 0,
+              "empty": "(no history yet)",
+              "vary": {
+                "setting": "recentCount",
+                "values": {
+                  "4": {
+                    "limit": 4
+                  },
+                  "8": {
+                    "limit": 8
+                  },
+                  "12": {
+                    "limit": 12
+                  },
+                  "20": {
+                    "limit": 20
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "column",
+          "gap": 10,
+          "when": "homePlaylists",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "> PLAYLISTS",
+              "command": "ls ~/«playlists»"
+            },
+            {
+              "type": "row",
+              "gap": 8,
+              "blocks": [
+                {
+                  "type": "card",
+                  "route": "liked",
+                  "color": "{{mantle}}",
+                  "corner": 0,
+                  "padding": 6,
+                  "blocks": [
+                    {
+                      "type": "image",
+                      "image": "images/playlist-liked.png",
+                      "height": 72,
+                      "corner": 0
+                    },
+                    {
+                      "type": "text",
+                      "text": "liked"
+                    }
+                  ]
+                },
+                {
+                  "type": "card",
+                  "route": "downloaded",
+                  "color": "{{mantle}}",
+                  "corner": 0,
+                  "padding": 6,
+                  "blocks": [
+                    {
+                      "type": "image",
+                      "image": "images/playlist-offline.png",
+                      "height": 72,
+                      "corner": 0
+                    },
+                    {
+                      "type": "text",
+                      "text": "offline"
+                    }
+                  ]
+                },
+                {
+                  "type": "card",
+                  "route": "top",
+                  "color": "{{mantle}}",
+                  "corner": 0,
+                  "padding": 6,
+                  "blocks": [
+                    {
+                      "type": "image",
+                      "image": "images/playlist-top.png",
+                      "height": 72,
+                      "corner": 0
+                    },
+                    {
+                      "type": "text",
+                      "text": "top50"
+                    }
+                  ]
+                },
+                {
+                  "type": "card",
+                  "route": "cached",
+                  "color": "{{mantle}}",
+                  "corner": 0,
+                  "padding": 6,
+                  "blocks": [
+                    {
+                      "type": "image",
+                      "image": "images/playlist-cached.png",
+                      "height": 72,
+                      "corner": 0
+                    },
+                    {
+                      "type": "text",
+                      "text": "cached"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "playlists",
+              "source": "library",
+              "layout": "row",
+              "limit": 12,
+              "corner": 0,
+              "empty": "(no playlists yet)"
+            }
+          ]
+        },
+        {
+          "type": "column",
+          "gap": 10,
+          "when": "homeStats",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "> STATS",
+              "command": "ls ~/«history» | wc -l"
+            },
+            {
+              "type": "stats",
+              "corner": 0
+            }
+          ]
+        },
+        {
+          "type": "column",
+          "gap": 10,
+          "when": "homeGoto",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "> GOTO",
+              "command": "cd"
+            },
+            {
+              "type": "column",
+              "gap": 8,
+              "blocks": [
+                {
+                  "type": "actionButton",
+                  "text": "[ history ]",
+                  "filled": false,
+                  "corner": 0,
+                  "route": "history"
+                },
+                {
+                  "type": "actionButton",
+                  "text": "[ stats ]",
+                  "filled": false,
+                  "corner": 0,
+                  "route": "stats"
+                },
+                {
+                  "type": "actionButton",
+                  "text": "[ audio lab ]",
+                  "filled": false,
+                  "corner": 0,
+                  "route": "audio_lab"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tui-library",
+      "title": "~/library",
+      "replaces": [
+        "library"
+      ],
+      "when": "tuiPages",
+      "header": false,
+      "background": {
+        "type": "color",
+        "color": "{{base}}"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "~/library"
+        },
+        {
+          "type": "tabs",
+          "setting": "libTab",
+          "corner": 0,
+          "items": [
+            {
+              "value": "playlists",
+              "label": "playlists"
+            },
+            {
+              "value": "songs",
+              "label": "songs"
+            },
+            {
+              "value": "albums",
+              "label": "albums"
+            },
+            {
+              "value": "artists",
+              "label": "artists"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "> PLAYLISTS",
+          "when": "libTab=playlists",
+          "command": "ls ~/«playlists»"
+        },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "card",
+              "route": "liked",
+              "color": "{{mantle}}",
+              "corner": 0,
+              "padding": 6,
+              "blocks": [
+                {
+                  "type": "image",
+                  "image": "images/playlist-liked.png",
+                  "height": 72,
+                  "corner": 0
+                },
+                {
+                  "type": "text",
+                  "text": "liked"
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "route": "downloaded",
+              "color": "{{mantle}}",
+              "corner": 0,
+              "padding": 6,
+              "blocks": [
+                {
+                  "type": "image",
+                  "image": "images/playlist-offline.png",
+                  "height": 72,
+                  "corner": 0
+                },
+                {
+                  "type": "text",
+                  "text": "offline"
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "route": "top",
+              "color": "{{mantle}}",
+              "corner": 0,
+              "padding": 6,
+              "blocks": [
+                {
+                  "type": "image",
+                  "image": "images/playlist-top.png",
+                  "height": 72,
+                  "corner": 0
+                },
+                {
+                  "type": "text",
+                  "text": "top50"
+                }
+              ]
+            },
+            {
+              "type": "card",
+              "route": "cached",
+              "color": "{{mantle}}",
+              "corner": 0,
+              "padding": 6,
+              "blocks": [
+                {
+                  "type": "image",
+                  "image": "images/playlist-cached.png",
+                  "height": 72,
+                  "corner": 0
+                },
+                {
+                  "type": "text",
+                  "text": "cached"
+                }
+              ]
+            }
+          ],
+          "when": "libTab=playlists"
+        },
+        {
+          "type": "actionButton",
+          "text": "[ + new playlist ]",
+          "filled": false,
+          "corner": 0,
+          "sheet": "createPlaylist",
+          "when": "libTab=playlists"
+        },
+        {
+          "type": "playlists",
+          "source": "library",
+          "layout": "list",
+          "limit": 100,
+          "corner": 0,
+          "when": "libTab=playlists",
+          "vary": {
+            "setting": "libLayout",
+            "values": {
+              "mixed": {
+                "layout": "list"
+              },
+              "list": {
+                "layout": "list"
+              },
+              "grid": {
+                "layout": "grid"
+              },
+              "compact": {
+                "layout": "compact"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "> SONGS",
+          "when": "libTab=songs",
+          "command": "ls ~/«songs»"
+        },
+        {
+          "type": "songs",
+          "source": "library",
+          "layout": "list",
+          "corner": 0,
+          "when": "libTab=songs",
+          "empty": "(no songs in library)",
+          "vary": [
+            {
+              "setting": "songFilter",
+              "values": {
+                "true": {
+                  "searchable": true
+                },
+                "false": {
+                  "searchable": false
+                }
+              }
+            },
+            {
+              "setting": "songRows",
+              "values": {
+                "both": {
+                  "numbers": true,
+                  "covers": true
+                },
+                "covers": {
+                  "numbers": false,
+                  "covers": true
+                },
+                "numbers": {
+                  "numbers": true,
+                  "covers": false
+                },
+                "plain": {
+                  "numbers": false,
+                  "covers": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "> ALBUMS",
+          "when": "libTab=albums",
+          "command": "ls ~/«albums»"
+        },
+        {
+          "type": "albums",
+          "source": "library",
+          "layout": "grid",
+          "columns": 3,
+          "limit": 100,
+          "corner": 0,
+          "when": "libTab=albums",
+          "empty": "(no albums in library)",
+          "vary": {
+            "setting": "libLayout",
+            "values": {
+              "mixed": {
+                "layout": "grid"
+              },
+              "list": {
+                "layout": "list"
+              },
+              "grid": {
+                "layout": "grid"
+              },
+              "compact": {
+                "layout": "compact"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "> ARTISTS",
+          "when": "libTab=artists",
+          "command": "ls ~/«artists»"
+        },
+        {
+          "type": "artists",
+          "source": "library",
+          "layout": "grid",
+          "columns": 3,
+          "limit": 100,
+          "when": "libTab=artists",
+          "empty": "(no artists in library)",
+          "vary": {
+            "setting": "libLayout",
+            "values": {
+              "mixed": {
+                "layout": "grid"
+              },
+              "list": {
+                "layout": "list"
+              },
+              "grid": {
+                "layout": "grid"
+              },
+              "compact": {
+                "layout": "compact"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "tui-playlist",
+      "title": "{title}",
+      "replaces": [
+        "playlist"
+      ],
+      "when": "tuiPages",
+      "header": false,
+      "background": {
+        "type": "color",
+        "color": "{{base}}"
+      },
+      "blocks": [
+        {
+          "type": "card",
+          "color": "{{mantle}}",
+          "stroke": 1,
+          "strokeColor": "{{surface1}}",
+          "corner": 0,
+          "padding": 12,
+          "blocks": [
+            {
+              "type": "cover",
+              "corner": 0,
+              "vary": {
+                "setting": "headerCover",
+                "values": {
+                  "small": {
+                    "height": 140
+                  },
+                  "medium": {
+                    "height": 220
+                  },
+                  "large": {
+                    "height": 320
+                  },
+                  "hidden": null
+                }
+              }
+            },
+            {
+              "type": "heading",
+              "text": "{title}"
+            },
+            {
+              "type": "text",
+              "text": "{$homeTitle}/{title}",
+              "when": "showPath"
+            },
+            {
+              "type": "text",
+              "text": "{subtitle}"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "play",
+              "text": "[ ▶ play ]",
+              "filled": true
+            },
+            {
+              "type": "shuffle",
+              "text": "[ 󰒝 shuffle ]",
+              "filled": false
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "> TRACKS",
+          "command": "ls"
+        },
+        {
+          "type": "songs",
+          "corner": 0,
+          "vary": [
+            {
+              "setting": "songFilter",
+              "values": {
+                "true": {
+                  "searchable": true
+                },
+                "false": {
+                  "searchable": false
+                }
+              }
+            },
+            {
+              "setting": "songRows",
+              "values": {
+                "both": {
+                  "numbers": true,
+                  "covers": true
+                },
+                "covers": {
+                  "numbers": false,
+                  "covers": true
+                },
+                "numbers": {
+                  "numbers": true,
+                  "covers": false
+                },
+                "plain": {
+                  "numbers": false,
+                  "covers": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "actionButton",
+          "text": "[ + add songs ]",
+          "filled": false,
+          "corner": 0,
+          "route": "search",
+          "when": "showAddSongs"
+        },
+        {
+          "type": "original",
+          "text": "[ open mochy view ]",
+          "filled": false,
+          "when": "showMochyView"
+        }
+      ]
+    },
+    {
+      "id": "tui-album",
+      "title": "{title}",
+      "replaces": [
+        "album"
+      ],
+      "when": "tuiPages",
+      "header": false,
+      "background": {
+        "type": "color",
+        "color": "{{base}}"
+      },
+      "blocks": [
+        {
+          "type": "card",
+          "color": "{{mantle}}",
+          "stroke": 1,
+          "strokeColor": "{{surface1}}",
+          "corner": 0,
+          "padding": 12,
+          "blocks": [
+            {
+              "type": "cover",
+              "corner": 0,
+              "vary": {
+                "setting": "headerCover",
+                "values": {
+                  "small": {
+                    "height": 140
+                  },
+                  "medium": {
+                    "height": 220
+                  },
+                  "large": {
+                    "height": 320
+                  },
+                  "hidden": null
+                }
+              }
+            },
+            {
+              "type": "heading",
+              "text": "{title}"
+            },
+            {
+              "type": "text",
+              "text": "{subtitle}"
+            },
+            {
+              "type": "text",
+              "text": "[ {count} TRACKS ]"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "gap": 8,
+          "blocks": [
+            {
+              "type": "play",
+              "text": "[ ▶ play ]",
+              "filled": true
+            },
+            {
+              "type": "shuffle",
+              "text": "[ 󰒝 shuffle ]",
+              "filled": false
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "> TRACKS",
+          "command": "ls"
+        },
+        {
+          "type": "songs",
+          "corner": 0,
+          "vary": [
+            {
+              "setting": "songFilter",
+              "values": {
+                "true": {
+                  "searchable": true
+                },
+                "false": {
+                  "searchable": false
+                }
+              }
+            },
+            {
+              "setting": "songRows",
+              "values": {
+                "both": {
+                  "numbers": true,
+                  "covers": true
+                },
+                "covers": {
+                  "numbers": false,
+                  "covers": true
+                },
+                "numbers": {
+                  "numbers": true,
+                  "covers": false
+                },
+                "plain": {
+                  "numbers": false,
+                  "covers": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "original",
+          "text": "[ open mochy view ]",
+          "filled": false,
+          "when": "showMochyView"
+        }
+      ]
+    },
+    {
+      "id": "tui-artist",
+      "title": "{title}",
+      "replaces": [
+        "artist"
+      ],
+      "when": "tuiPages",
+      "header": false,
+      "background": {
+        "type": "color",
+        "color": "{{base}}"
+      },
+      "blocks": [
+        {
+          "type": "artistBanner",
+          "height": 300,
+          "corner": 0,
+          "edgeBlur": false,
+          "motion": true,
+          "scrim": 0.3
+        },
+        {
+          "type": "bio",
+          "title": "> ABOUT",
+          "maxLines": 4,
+          "expandable": true,
+          "command": "cat README"
+        },
+        {
+          "type": "text",
+          "text": "> TOP TRACKS",
+          "command": "sort -rn «plays» | head"
+        },
+        {
+          "type": "songs",
+          "source": "subject",
+          "limit": 10,
+          "corner": 0,
+          "vary": {
+            "setting": "songRows",
+            "values": {
+              "both": {
+                "numbers": true,
+                "covers": true
+              },
+              "covers": {
+                "numbers": false,
+                "covers": true
+              },
+              "numbers": {
+                "numbers": true,
+                "covers": false
+              },
+              "plain": {
+                "numbers": false,
+                "covers": false
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "> ALBUMS",
+          "command": "ls «albums»"
+        },
+        {
+          "type": "albums",
+          "source": "subject",
+          "layout": "row",
+          "corner": 0
+        },
+        {
+          "type": "text",
+          "text": "> PLAYLISTS",
+          "command": "ls «playlists»"
+        },
+        {
+          "type": "playlists",
+          "source": "subject",
+          "layout": "row",
+          "corner": 0
+        },
+        {
+          "type": "text",
+          "text": "> SIMILAR",
+          "command": "ls .."
+        },
+        {
+          "type": "artists",
+          "source": "subject",
+          "layout": "row"
+        },
+        {
+          "type": "original",
+          "text": "[ open mochy view ]",
+          "filled": false
+        }
+      ]
+    },
+    {
+      "id": "tui-settings",
+      "title": "~/.config/mochy",
+      "replaces": [
+        "mochy_settings"
+      ],
+      "when": "tuiPages",
+      "header": false,
+      "background": {
+        "type": "color",
+        "color": "{{base}}"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "~/.config/mochy"
+        },
+        {
+          "type": "settingsSearch",
+          "placeholder": "grep settings...",
+          "corner": 0
+        },
+        {
+          "type": "text",
+          "text": "> THEME",
+          "command": "cat «theme».conf"
+        },
+        {
+          "type": "settingsLink",
+          "target": "modules",
+          "title": "modules/",
+          "subtitle": "enable, update, reorder",
+          "corner": 0
+        },
+        {
+          "type": "text",
+          "text": "> CATEGORIES",
+          "command": "ls ~/.config"
+        },
+        {
+          "type": "settingsCategories",
+          "layout": "list",
+          "corner": 0
+        },
+        {
+          "type": "text",
+          "text": "> MODULE PAGES",
+          "command": "ls ~/.config/«modules»"
+        },
+        {
+          "type": "moduleSettingsPages",
+          "corner": 0
+        }
+      ]
+    },
+    {
+      "id": "tui-config",
+      "title": "Catppuccin Terminal",
+      "subtitle": "theme options",
+      "inSettings": true,
+      "header": true,
+      "background": {
+        "type": "color",
+        "color": "{{base}}"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "text": "~/.config/theme"
+        },
+        {
+          "type": "text",
+          "text": "flavour: {{flavourName}}. Enable another flavour's module to switch."
+        },
+        {
+          "type": "settingsLink",
+          "target": "modules",
+          "title": "modules/",
+          "subtitle": "switch flavour",
+          "corner": 0
+        },
+        {
+          "type": "text",
+          "text": "> THEME",
+          "command": "cat «theme».conf"
+        },
+        {
+          "type": "setting",
+          "key": "accentColour"
+        },
+        {
+          "type": "setting",
+          "key": "artCorners"
+        },
+        {
+          "type": "setting",
+          "key": "showCommands"
+        },
+        {
+          "type": "setting",
+          "key": "nameStyle"
+        },
+        {
+          "type": "setting",
+          "key": "tuiPages"
+        },
+        {
+          "type": "setting",
+          "key": "bootScreen"
+        },
+        {
+          "type": "setting",
+          "key": "blinkCursor"
+        },
+        {
+          "type": "setting",
+          "key": "flickerTaps"
+        },
+        {
+          "type": "setting",
+          "key": "steppedMotion"
+        },
+        {
+          "type": "text",
+          "text": "> HOME",
+          "command": "cat «home».conf"
+        },
+        {
+          "type": "setting",
+          "key": "homeTitle"
+        },
+        {
+          "type": "setting",
+          "key": "homeSearch"
+        },
+        {
+          "type": "setting",
+          "key": "homeNowPlaying"
+        },
+        {
+          "type": "setting",
+          "key": "homePinned"
+        },
+        {
+          "type": "setting",
+          "key": "homeRecent"
+        },
+        {
+          "type": "setting",
+          "key": "recentCount"
+        },
+        {
+          "type": "setting",
+          "key": "homePlaylists"
+        },
+        {
+          "type": "setting",
+          "key": "homeStats"
+        },
+        {
+          "type": "setting",
+          "key": "homeGoto"
+        },
+        {
+          "type": "text",
+          "text": "> LIBRARY",
+          "command": "cat «library».conf"
+        },
+        {
+          "type": "setting",
+          "key": "libTab"
+        },
+        {
+          "type": "setting",
+          "key": "libLayout"
+        },
+        {
+          "type": "text",
+          "text": "> SONG LISTS",
+          "command": "cat «song lists».conf"
+        },
+        {
+          "type": "setting",
+          "key": "songFilter"
+        },
+        {
+          "type": "setting",
+          "key": "songRows"
+        },
+        {
+          "type": "text",
+          "text": "> PLAYLISTS & ALBUMS",
+          "command": "cat «playlists».conf"
+        },
+        {
+          "type": "setting",
+          "key": "terminalDetail"
+        },
+        {
+          "type": "setting",
+          "key": "headerCover"
+        },
+        {
+          "type": "setting",
+          "key": "showPath"
+        },
+        {
+          "type": "setting",
+          "key": "showAddSongs"
+        },
+        {
+          "type": "setting",
+          "key": "showMochyView"
+        },
+        {
+          "type": "text",
+          "text": "> PLAYER",
+          "command": "cat «player».conf"
+        },
+        {
+          "type": "setting",
+          "key": "compactMode"
+        },
+        {
+          "type": "setting",
+          "key": "showCover"
+        },
+        {
+          "type": "setting",
+          "key": "coverAction"
+        },
+        {
+          "type": "setting",
+          "key": "showLyrics"
+        },
+        {
+          "type": "setting",
+          "key": "lyricsLines"
+        },
+        {
+          "type": "setting",
+          "key": "lyricsReadings"
+        },
+        {
+          "type": "setting",
+          "key": "showCodec"
+        },
+        {
+          "type": "setting",
+          "key": "showExtendedMetadata"
+        },
+        {
+          "type": "setting",
+          "key": "showVisualizer"
+        },
+        {
+          "type": "setting",
+          "key": "visualizerStyle"
+        },
+        {
+          "type": "setting",
+          "key": "showVolume"
+        },
+        {
+          "type": "setting",
+          "key": "showUpNext"
+        },
+        {
+          "type": "setting",
+          "key": "upNextStyle"
+        },
+        {
+          "type": "setting",
+          "key": "showClock"
+        },
+        {
+          "type": "text",
+          "text": "> MINI PLAYER",
+          "command": "cat «mini player».conf"
+        },
+        {
+          "type": "setting",
+          "key": "miniLyrics"
+        },
+        {
+          "type": "setting",
+          "key": "miniTime"
+        },
+        {
+          "type": "text",
+          "text": "> LYRICS & QUEUE",
+          "command": "cat «lyrics».conf"
+        },
+        {
+          "type": "setting",
+          "key": "terminalLyrics"
+        },
+        {
+          "type": "setting",
+          "key": "treeQueue"
+        },
+        {
+          "type": "actionButton",
+          "text": "[ lyrics source ]",
+          "filled": false,
+          "corner": 0,
+          "sheet": "lyricsProvider"
+        },
+        {
+          "type": "actionButton",
+          "text": "[ sync offset ]",
+          "filled": false,
+          "corner": 0,
+          "sheet": "lyricsOffset"
+        },
+        {
+          "type": "actionButton",
+          "text": "[ translation ]",
+          "filled": false,
+          "corner": 0,
+          "sheet": "lyricsTranslation"
+        },
+        {
+          "type": "appSetting",
+          "key": "romanizeasmain",
+          "corner": 0
+        },
+        {
+          "type": "appSetting",
+          "key": "translatelyrics",
+          "corner": 0
+        },
+        {
+          "type": "text",
+          "text": "> NAV BAR COLOURS",
+          "command": "cat «nav bar».conf"
+        },
+        {
+          "type": "setting",
+          "key": "barIcons"
+        },
+        {
+          "type": "setting",
+          "key": "barActive"
+        },
+        {
+          "type": "text",
+          "text": "> PLAYER COLOURS",
+          "command": "cat «colours».conf"
+        },
+        {
+          "type": "setting",
+          "key": "pBackground"
+        },
+        {
+          "type": "setting",
+          "key": "pTitle"
+        },
+        {
+          "type": "setting",
+          "key": "pMeta"
+        },
+        {
+          "type": "setting",
+          "key": "pLabels"
+        },
+        {
+          "type": "setting",
+          "key": "pHighlight"
+        },
+        {
+          "type": "setting",
+          "key": "pProgress"
+        },
+        {
+          "type": "setting",
+          "key": "pControls"
+        },
+        {
+          "type": "setting",
+          "key": "pLyrics"
+        },
+        {
+          "type": "setting",
+          "key": "pLyricsDim"
+        },
+        {
+          "type": "setting",
+          "key": "pVisualizer"
+        },
+        {
+          "type": "setting",
+          "key": "pClock"
+        },
+        {
+          "type": "setting",
+          "key": "pRules"
+        },
+        {
+          "type": "text",
+          "text": "> MINI PLAYER COLOURS",
+          "command": "cat «mini player colours».conf"
+        },
+        {
+          "type": "setting",
+          "key": "miniTitleColour"
+        },
+        {
+          "type": "setting",
+          "key": "miniMetaColour"
+        },
+        {
+          "type": "setting",
+          "key": "miniPlayColour"
+        },
+        {
+          "type": "setting",
+          "key": "miniSkipColour"
+        },
+        {
+          "type": "text",
+          "text": "lock screen: hold the player to open the style picker, then pick Module under lock screen."
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "title": "Theme options",
+      "sheetPage": "tui-config"
+    }
+  ],
+  "glass": {
+    "shader": "shaders/glass.agsl",
+    "blur": 0,
+    "margin": 4,
+    "outline": false,
+    "shadow": false,
+    "fallback": {
+      "tint": "{{mantle}}",
+      "rim": "{{surface1}}",
+      "sheen": 0
+    }
+  },
+  "lockScreen": {
+    "name": "Catppuccin Terminal",
+    "background": {
+      "type": "color",
+      "color": "$pBackground|{{base}}"
+    },
+    "padding": 24,
+    "align": "start",
+    "keyframes": {
+      "blink": {
+        "0%": {
+          "opacity": 1
+        },
+        "50%": {
+          "opacity": 0
+        },
+        "100%": {
+          "opacity": 0
+        }
+      }
+    },
+    "blocks": [
+      {
+        "type": "space",
+        "size": 8
+      },
+      {
+        "type": "row",
+        "gap": 0,
+        "blocks": [
+          {
+            "type": "text",
+            "text": "~/playing/{queueTitle}",
+            "size": 11,
+            "weight": "bold",
+            "color": "$pTitle|{{text}}",
+            "wrap": true,
+            "lines": 1
+          },
+          {
+            "type": "text",
+            "text": "█",
+            "size": 11,
+            "weight": "bold",
+            "color": "$pHighlight|$accentColour|{{mauve}}",
+            "wrap": true,
+            "when": "blinkCursor",
+            "animate": {
+              "keyframes": "blink",
+              "duration": 1000,
+              "easing": "steps(1)",
+              "run": "always"
+            }
+          },
+          {
+            "type": "space",
+            "grow": true
+          },
+          {
+            "type": "text",
+            "text": "● PLAYING",
+            "size": 9,
+            "weight": "bold",
+            "color": "$pHighlight|$accentColour|{{mauve}}",
+            "wrap": true,
+            "when": "@playing"
+          },
+          {
+            "type": "text",
+            "text": "Ⅱ PAUSED",
+            "size": 9,
+            "weight": "medium",
+            "color": "{{overlay1}}",
+            "wrap": true,
+            "when": "@paused"
+          }
+        ]
+      },
+      {
+        "type": "shape",
+        "shape": "line",
+        "height": 1,
+        "color": "$pRules|{{surface1}}"
+      },
+      {
+        "type": "space",
+        "size": 28
+      },
+      {
+        "type": "row",
+        "gap": 6,
+        "blocks": [
+          {
+            "type": "text",
+            "text": "{clock}",
+            "size": 72,
+            "weight": "bold",
+            "color": "$pTitle|{{text}}",
+            "wrap": true
+          },
+          {
+            "type": "text",
+            "text": "{period}",
+            "size": 14,
+            "weight": "bold",
+            "color": "$pMeta|{{subtext0}}",
+            "upper": true,
+            "wrap": true
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "{date}",
+        "size": 13,
+        "weight": "medium",
+        "color": "$pMeta|{{subtext0}}",
+        "upper": true,
+        "align": "start"
+      },
+      {
+        "type": "space",
+        "grow": true
+      },
+      {
+        "type": "text",
+        "text": "NOW PLAYING",
+        "size": 10,
+        "weight": "bold",
+        "color": "$pLabels|{{subtext0}}",
+        "align": "start",
+        "command": "cat «now playing»"
+      },
+      {
+        "type": "row",
+        "gap": 12,
+        "blocks": [
+          {
+            "type": "cover",
+            "width": 72,
+            "height": 72,
+            "corner": 0,
+            "fit": "crop",
+            "shadow": false
+          },
+          {
+            "type": "column",
+            "gap": 2,
+            "blocks": [
+              {
+                "type": "title",
+                "size": 16,
+                "weight": "bold",
+                "color": "$pTitle|{{text}}",
+                "align": "start",
+                "lines": 2,
+                "upper": true
+              },
+              {
+                "type": "artist",
+                "size": 12,
+                "weight": "medium",
+                "color": "$pMeta|{{subtext0}}",
+                "align": "start",
+                "lines": 1,
+                "upper": true
+              },
+              {
+                "type": "text",
+                "text": "[ {codec} ]",
+                "size": 9,
+                "weight": "bold",
+                "color": "$pHighlight|$accentColour|{{mauve}}",
+                "upper": true,
+                "align": "start"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 12
+      },
+      {
+        "type": "text",
+        "text": "> {line}",
+        "size": 14,
+        "weight": "medium",
+        "color": "$pLyrics|$accentColour|{{mauve}}",
+        "align": "start",
+        "lines": 2,
+        "when": "@lyrics"
+      },
+      {
+        "type": "space",
+        "size": 12
+      },
+      {
+        "type": "progress",
+        "style": "line",
+        "color": "$pProgress|$accentColour|{{mauve}}",
+        "track": "{{surface0}}",
+        "times": false,
+        "seek": true
+      },
+      {
+        "type": "row",
+        "gap": 6,
+        "blocks": [
+          {
+            "type": "time",
+            "show": "elapsed",
+            "size": 11,
+            "weight": "semibold",
+            "color": "$pMeta|{{subtext0}}",
+            "align": "start"
+          },
+          {
+            "type": "space",
+            "grow": true
+          },
+          {
+            "type": "time",
+            "show": "length",
+            "size": 11,
+            "weight": "semibold",
+            "color": "$pMeta|{{subtext0}}",
+            "align": "end"
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 10
+      },
+      {
+        "type": "row",
+        "gap": 8,
+        "blocks": [
+          {
+            "type": "space",
+            "grow": true
+          },
+          {
+            "type": "box",
+            "action": "shuffle",
+            "width": 52,
+            "padding": 0,
+            "corner": 0,
+            "gap": 0,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "󰒞",
+                "size": 30,
+                "color": "{{overlay0}}",
+                "align": "center",
+                "lines": 1,
+                "when": "!@shuffle"
+              },
+              {
+                "type": "text",
+                "text": "󰒝",
+                "size": 30,
+                "color": "$pHighlight|$accentColour|{{mauve}}",
+                "align": "center",
+                "lines": 1,
+                "when": "@shuffle"
+              }
+            ]
+          },
+          {
+            "type": "controls",
+            "size": 56,
+            "style": "plain",
+            "color": "#00000000",
+            "icon": "$pControls|{{text}}"
+          },
+          {
+            "type": "box",
+            "action": "repeat",
+            "width": 52,
+            "padding": 0,
+            "corner": 0,
+            "gap": 0,
+            "blocks": [
+              {
+                "type": "text",
+                "text": "󰑗",
+                "size": 30,
+                "color": "{{overlay0}}",
+                "align": "center",
+                "lines": 1,
+                "when": "!@repeat"
+              },
+              {
+                "type": "box",
+                "padding": 0,
+                "corner": 0,
+                "gap": 0,
+                "when": "@repeat",
+                "blocks": [
+                  {
+                    "type": "text",
+                    "text": "󰑖",
+                    "size": 30,
+                    "color": "$pHighlight|$accentColour|{{mauve}}",
+                    "align": "center",
+                    "lines": 1,
+                    "when": "!@repeatOne"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "󰑘",
+                "size": 30,
+                "color": "$pHighlight|$accentColour|{{mauve}}",
+                "align": "center",
+                "lines": 1,
+                "when": "@repeatOne"
+              }
+            ]
+          },
+          {
+            "type": "space",
+            "grow": true
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 16
+      },
+      {
+        "type": "box",
+        "padding": 10,
+        "gap": 0,
+        "corner": 0,
+        "fill": "#00000000",
+        "stroke": 1,
+        "strokeColor": "{{surface1}}",
+        "action": "unlock",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "[ UNLOCK ]",
+            "size": 11,
+            "weight": "bold",
+            "color": "{{text}}",
+            "align": "center"
+          }
+        ]
+      },
+      {
+        "type": "space",
+        "size": 8
+      }
+    ]
+  }
+}
