@@ -1,0 +1,31 @@
+[project]
+name = "mochy-mods"
+version = "0.1.0"
+description = "Mods for Mochy Music: themes and the build helpers they share"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Only the shared build helpers are a package; themes are scripts that import it.
+[tool.hatch.build.targets.wheel]
+packages = ["mochy_kit"]
+
+# The GitHub repository that hosts the release zips; the downloads page links to it.
+[tool.mochy-mods]
+repository = "https://github.com/pseudofractal/mochy-mods"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+extend-select = ["I", "B", "UP"]
