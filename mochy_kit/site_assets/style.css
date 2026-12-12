@@ -1,0 +1,78 @@
+:root {
+  --base: #1e1e2e; --mantle: #181825; --crust: #11111b; --surface0: #313244; --surface1: #45475a;
+  --overlay1: #7f849c; --subtext0: #a6adc8; --text: #cdd6f4; --mauve: #cba6f7; --green: #a6e3a1; --peach: #fab387;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --base: #eff1f5; --mantle: #e6e9ef; --crust: #dce0e8; --surface0: #ccd0da; --surface1: #bcc0cc;
+    --overlay1: #8c8fa1; --subtext0: #6c6f85; --text: #4c4f69; --mauve: #8839ef; --green: #40a02b; --peach: #fe640b;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--base); color: var(--text);
+  font: 15px/1.5 "Maple Mono NF CN", "Maple Mono", "JetBrains Mono", ui-monospace, monospace;
+}
+a { color: var(--mauve); }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { margin: 16px 0 4px; font-size: 26px; }
+h2 { margin: 32px 0 10px; font-size: 15px; color: var(--subtext0); }
+h2::before { content: "> "; color: var(--mauve); }
+h3 { margin: 0; font-size: 15px; }
+p { margin: 8px 0; }
+.muted { color: var(--subtext0); }
+.small { font-size: 13px; color: var(--overlay1); }
+code { color: var(--peach); font: inherit; font-size: 13px; }
+header.site {
+  display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: baseline; justify-content: space-between;
+  padding-bottom: 12px; border-bottom: 1px solid var(--surface0);
+}
+header.site .brand { color: var(--text); text-decoration: none; font-weight: bold; }
+header.site nav a { margin-left: 12px; color: var(--subtext0); text-decoration: none; }
+header.site nav a:hover { color: var(--mauve); }
+.links a { margin-right: 16px; text-decoration: none; }
+.cards { display: grid; gap: 8px; }
+a.card {
+  display: block; padding: 12px 14px; background: var(--mantle); border: 1px solid var(--surface0);
+  color: var(--text); text-decoration: none;
+}
+a.card:hover { border-color: var(--mauve); }
+a.card p { margin: 4px 0 0; color: var(--subtext0); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.gallery figure { margin: 0; }
+.gallery img { display: block; width: 100%; border: 1px solid var(--surface0); }
+article { padding: 12px 14px; margin-bottom: 8px; background: var(--mantle); border: 1px solid var(--surface0); }
+article header { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+button.copy {
+  margin-left: auto; padding: 0; border: 0; background: none; color: var(--overlay1); font: inherit; font-size: 13px; cursor: pointer;
+}
+button.copy:hover { color: var(--mauve); }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--surface0); vertical-align: top; }
+td code { word-break: break-all; font-size: 12px; }
+
+/* settings reference */
+.search {
+  position: sticky; top: 0; z-index: 1; display: flex; gap: 10px; align-items: center;
+  margin: 20px 0 8px; padding: 12px 14px; background: var(--mantle); border: 1px solid var(--surface1);
+}
+.search span { color: var(--mauve); }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; }
+.search button {
+  padding: 0; border: 0; background: none; color: var(--overlay1); font: inherit; font-size: 13px; cursor: pointer;
+}
+.search button:hover { color: var(--mauve); }
+details { margin-top: 24px; }
+summary { cursor: pointer; color: var(--subtext0); list-style: none; user-select: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "[-] "; color: var(--mauve); }
+details:not([open]) summary::before { content: "[+] "; }
+summary .small { margin-left: 8px; }
+details > :not(summary):first-of-type { margin-top: 10px; }
+#results article > p { margin: 6px 0 0; color: var(--subtext0); }
+.meta b { color: var(--green); font-weight: normal; }
+.options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding: 0; list-style: none; font-size: 13px; }
+.options li { padding: 1px 8px; border: 1px solid var(--surface1); color: var(--subtext0); }
+.swatch { display: inline-block; width: 10px; height: 10px; margin-right: 6px; border: 1px solid var(--surface1); }
+mark { background: none; color: var(--mauve); text-decoration: underline; }
+.empty { padding: 24px 0; color: var(--overlay1); }
